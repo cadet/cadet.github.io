@@ -1,0 +1,2883 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>C-API &#8212; CADET</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/c_api';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://cadet.github.io/v5.1.X/api/c_api.html" />
+    <link rel="icon" href="../_static/cadet_icon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Unit operations" href="unit_operations.html" />
+    <link rel="prev" title="Simulation" href="simulation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/cadet_logo.png" class="logo__image only-light" alt="CADET - Home"/>
+    <img src="../_static/cadet_logo.png" class="logo__image only-dark pst-js-only" alt="CADET - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../getting_started/index.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../getting_started/installation_core.html">CADET-Core Installation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build_linux.html">Build for Linux</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build_windows.html">Build for MS Windows</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/build_osx.html">Build for OSX</a></li>
+
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation_frontend.html">Frontend Installation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../getting_started/introduction.html">CADET Introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../getting_started/tutorials/breakthrough.html">CADET User-Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../developer_guide/cadet_python.html">CADET-Python Introduction</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modelling/index.html">Modelling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../modelling/unit_operations/index.html">Unit operation models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/general_rate_model.html">General rate model (GRM)</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/lumped_rate_model_without_pores.html">Lumped rate model without pores (LRM)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/lumped_rate_model_with_pores.html">Lumped rate model with pores (LRMP)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/2d_general_rate_model.html">Two Dimensional General rate model (GRM2D)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/multi_channel_transport_model.html">Multichannel Transport model (MCT model)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/cstr.html">Continuous stirred tank reactor model (CSTR)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/inlet.html">Inlet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/unit_operations/outlet.html">Outlet</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../modelling/binding/index.html">Binding models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/affinity_complex_titration.html">Affinity Complex Titration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/affinity_energy_distribution.html">Affinity Energy Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/bi_steric_mass_action.html">Bi Steric Mass Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/colloidal_particle_adsorption.html">Colloidal Particle Adsorption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/extended_mobile_phase_modulator_langmuir.html">Extended Mobile Phase Modulator Langmuir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/freundlich_ldf.html">Freundlich LDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/gaussian_process_regression.html">Gaussian Process Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/generalized_ion_exchange.html">Generalized Ion Exchange</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/hic_constant_water_activity.html">HIC Constant Water Activity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/hic_unified.html">HIC Unified</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/hic_water_on_hydrophobic_surfaces.html">HIC Water on Hydrophobic Surfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/linear.html">Linear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/mobile_phase_modulator_langmuir.html">Mobile Phase Modulator Langmuir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_anti_langmuir.html">Multi Component Anti-Langmuir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_bi_langmuir.html">Multi Component Bi-Langmuir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_bi_langmuir_ldf.html">Multi Component Bi-Langmuir LDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_colloidal.html">Multi Component Colloidal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_langmuir.html">Multi Component Langmuir</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_langmuir_ldf.html">Multi Component Langmuir LDF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_langmuir_ldf_liquid_phase.html">Multi Component Langmuir LDF Liquid Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_ldf_freundlich.html">Multi Component Linear Driving Force Freundlich</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_sips.html">Multi Component Sips</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_component_spreading.html">Multi Component Spreading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/multi_state_steric_mass_action.html">Multi-State Steric Mass Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/neural_network.html">Neural Network Binding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/saska.html">Saska</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/self_association.html">Self Association</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/simplified_multi_state_steric_mass_action.html">Simplified Multi-State Steric Mass Action</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/spline_interpolation.html">Spline Interpolation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/binding/steric_mass_action.html">Steric Mass Action</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../modelling/reaction/index.html">Reaction models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/reaction/activated_sludge_model.html">Activated Sludge Model (ASM3h)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/reaction/mass_action_law_model.html">Mass Action Law</a></li>
+
+<li class="toctree-l3"><a class="reference internal" href="../modelling/reaction/mass_action_law_model_cross_phase.html">Mass Action Law Cross Phase</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/reaction/michaelis_menten_kinetics.html">Michaelis Menten kinetics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/reaction/rate_constant_distribution_theory.html">Rate Constant Distribution Theory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/reaction/thomas_model.html">Thomas Model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../modelling/networks.html">Networks of unit operations</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../modelling/crystallization/index.html">Crystallization / Precipitation Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/crystallization/primary_particle_formation.html">Primary Particle Formation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/crystallization/aggregation.html">Aggregation Models</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modelling/crystallization/fragmentation.html">Fragmentation Models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../modelling/parameter_dependencies.html">Parameter Dependencies</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation/index.html">Simulation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../interface/index.html">Interface specifications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../interface/introduction.html">Introduction</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../interface/input_group.html">Input Group</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../interface/system.html">System of unit operations</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../interface/unit_operations/index.html">Unit Operations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/inlet.html">Inlet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/outlet.html">Outlet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/particle_config.html">Particle Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/axial_flow_column_1D_config.html">Axial Flow Column 1D</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/radial_flow_column_1D_config.html">Radial Flow Column 1D</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/frustum_flow_column_1D_config.html">Frustum Flow Column 1D</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/smoothly_varying_column_1D_config.html">Smoothly Varying Cross Section Column 1D</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/axial_flow_column_2D_config.html">Axial Flow Column 2D</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/cstr.html">Continuous stirred tank reactor model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/unit_operations/multi_channel_transport_model.html">Multichannel Transport model (MCT model)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/population_balance_model.html">Crystallization / Precipitation models</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../interface/binding/index.html">Binding models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/linear.html">Linear</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_langmuir.html">Multi Component Langmuir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_langmuir_ldf.html">Multi Component Langmuir LDF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_langmuir_ldf_liquid_phase.html">Multi Component Langmuir LDF Liquid Phase</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/mobile_phase_modulator_langmuir.html">Mobile Phase Modulator Langmuir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/extended_mobile_phase_modulator_langmuir.html">Extended Mobile Phase Modulator Langmuir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_bi_langmuir.html">Multi Component Bi-Langmuir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_bi_langmuir_ldf.html">Multi Component Bi-Langmuir LDF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_anti_langmuir.html">Multi Component Anti-Langmuir</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_spreading.html">Multi Component Spreading</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/steric_mass_action.html">Steric Mass Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_state_steric_mass_action.html">Multi-State Steric Mass Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/simplified_multi_state_steric_mass_action.html">Simplified Multi-State Steric Mass Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/bi_steric_mass_action.html">Bi Steric Mass Action</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/generalized_ion_exchange.html">Generalized Ion Exchange</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/saska.html">Saska</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/self_association.html">Self Association</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/freundlich_ldf.html">Freundlich LDF</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_ldf_freundlich.html">Multi Component Linear Driving Force Freundlich</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_sips.html">Multi Component Sips</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/hic_water_on_hydrophobic_surfaces.html">HIC Water on Hydrophobic Surfaces</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/hic_constant_water_activity.html">HIC Constant Water Activity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/hic_unified.html">HIC Unified</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/multi_component_colloidal.html">Multi Component Colloidal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/colloidal_particle_adsorption.html">Colloidal Particle Adsorption</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/affinity_complex_titration.html">Affinity Complex Titration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/spline_interpolation.html">Spline Interpolation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/gaussian_process_regression.html">Gaussian Process Regression</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/binding/neural_network.html">Neural Network Binding</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/population_balance_model.html">Crystallization / Precipitation models</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../interface/reaction/index.html">Reaction models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../interface/reaction/mass_action_law.html">Mass Action Law</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/reaction/michaelis_menten_kinetics.html">Michaelis Menten kinetics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/reaction/activated_sludge_model.html">Activated Sludge Model (ASM3h)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../interface/reaction/mass_action_law_cross_phase.html">Mass Action Law Cross Phase</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/flux_reconstruction.html">Flux reconstruction methods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/consistent_initialization.html">Nonlinear solver for consistent initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/return_data.html">Return data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/sensitivities.html">Parameter Sensitivities</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/solver.html">Solver Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/parameter_dependencies_config.html">Parameter Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interface/spatial_discretization_methods.html">Spatial discretization methods</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../interface/output_group.html">Output Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interface/meta_group.html">Meta Group</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../developer_guide/index.html">Developer Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/cadet_python.html">CADET-Python Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/cadet_core_architecture.html">Software Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/build_options.html">CADET-Core build options</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/model_expansion.html">Model Expansion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/debugging.html">CADET-Core debugging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/testing.html">CADET-Core testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/CAPI.html">Changing the CAPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../developer_guide/release_strategy.html">Code development and release strategy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../api_reference.html">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="simulation.html">Simulation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">C-API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="unit_operations.html">Unit operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="particle_models.html">Particle models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="binding_models.html">Binding models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reaction_models.html">Reaction models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exchange_models.html">Exchange models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameter_dependences.html">Parameter dependences</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference external" href="https://cadet.github.io/CADET-Match/master/index.html">CADET-Match</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications.html">Publications</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../zbibliography.html">Bibliography</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://www.fz-juelich.de/en/legal-notice">Legal notice</a></li>
+</ul>
+
+    </div>
+</nav></div>
+        <div class="sidebar-primary-item">
+<nav class="bd-links" aria-label="Versions">
+  <p class="caption" role="heading"><span class="caption-text">Releases</span></p>
+  <ul class="nav bd-sidenav">
+    <li class="toctree-l1"><a class="reference" href="../../v4.3.0/index.html">v4.3.0</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v4.4.0/index.html">v4.4.0</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.0.0/index.html">v5.0.0</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.0.1/index.html">v5.0.1</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.0.2/index.html">v5.0.2</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.0.3/index.html">v5.0.3</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.0.4/index.html">v5.0.4</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.1.0/index.html">v5.1.0</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.1.1/index.html">v5.1.1</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.1.2/index.html">v5.1.2</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v6.0.0a1/index.html">v6.0.0a1</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v6.0.0a3/index.html">v6.0.0a3</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v6.0.0a4/index.html">v6.0.0a4</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v6.0.0a5/index.html">v6.0.0a5</a></li>
+  </ul>
+  <p class="caption" role="heading"><span class="caption-text">Branches</span></p>
+  <ul class="nav bd-sidenav">
+    <li class="toctree-l1"><a class="reference" href="c_api.html">master</a></li>
+    <li class="toctree-l1"><a class="reference" href="../../v5.1.X/index.html">v5.1.X</a></li>
+  </ul>
+</nav>
+</div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cadet/CADET-Core" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cadet/CADET-Core/issues/new?title=Issue%20on%20page%20%2Fapi/c_api.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/c_api.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>C-API</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entry-point">Entry point</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetAPIv1_1_0a2"><code class="docutils literal notranslate"><span class="pre">cdtGetAPIv1_1_0a2()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtAPIv1_1_0a2"><code class="docutils literal notranslate"><span class="pre">cdtAPIv1_1_0a2</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-provider">Parameter provider</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtParameterProvider"><code class="docutils literal notranslate"><span class="pre">cdtParameterProvider</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtParameterProvider.userData"><code class="docutils literal notranslate"><span class="pre">userData</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">Logging</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtSetLogReceiver"><code class="docutils literal notranslate"><span class="pre">cdtSetLogReceiver()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtSetLogLevel"><code class="docutils literal notranslate"><span class="pre">cdtSetLogLevel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLogLevel"><code class="docutils literal notranslate"><span class="pre">cdtGetLogLevel()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#library-information">Library information</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLibraryVersion"><code class="docutils literal notranslate"><span class="pre">cdtGetLibraryVersion()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLatestCAPIVersion"><code class="docutils literal notranslate"><span class="pre">cdtGetLatestCAPIVersion()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLibraryCommitHash"><code class="docutils literal notranslate"><span class="pre">cdtGetLibraryCommitHash()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLibraryBuildType"><code class="docutils literal notranslate"><span class="pre">cdtGetLibraryBuildType()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+
+
+
+
+
+
+  
+    
+    
+  
+    
+    
+      
+      
+      
+        
+        
+        
+          
+          
+          
+        
+      
+    
+  
+
+
+
+
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+    
+    
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p><strong>
+  You're reading the documentation for a development version.
+  
+    For the latest stable documentation, please have a look at <a href="../../v5.1.X/index.html">v5.1.X</a>.
+  
+  
+</strong></p>
+
+
+
+
+  <section class="tex2jax_ignore mathjax_ignore" id="c-api">
+<h1>C-API<a class="headerlink" href="#c-api" title="Link to this heading">#</a></h1>
+<p>The C-API lets programs in other languages configure, run and read out simulations through the shared library; CADET-Python uses it to run simulations from Python.
+Its functions are collected in a versioned struct of function pointers, which <a class="reference internal" href="#c.cdtGetAPIv1_1_0a2" title="cdtGetAPIv1_1_0a2"><code class="xref c c-func docutils literal notranslate"><span class="pre">cdtGetAPIv1_1_0a2()</span></code></a> fills.
+Earlier versions remain available for backwards compatibility; this page documents the latest one.
+The rules for changing the C-API are described in <a class="reference internal" href="../developer_guide/CAPI.html#capi"><span class="std std-ref">Changing the CAPI</span></a>.</p>
+<section id="entry-point">
+<h2>Entry point<a class="headerlink" href="#entry-point" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtGetAPIv1_1_0a2">
+<span class="target" id="cadet_8h_1ab4209d49a27924bd306879595bdb11cd"></span><span class="n"><span class="pre">cdtResult</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdtGetAPIv1_1_0a2</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.cdtAPIv1_1_0a2" title="cdtAPIv1_1_0a2"><span class="n"><span class="pre">cdtAPIv1_1_0a2</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">ptr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtGetAPIv1_1_0a2" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/src/libcadet/api/CAPIv1.cpp#L1257"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd></dd></dl>
+
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.cdtAPIv1_1_0a2">
+<span class="target" id="structcdtAPIv1__1__0a2"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdtAPIv1_1_0a2</span></span></span><a class="headerlink" href="#c.cdtAPIv1_1_0a2" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/include/cadet/cadet.h#L1777"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Holds function pointers to API version 1.1a2 </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ab54aa3685379e1f209b9031e205dc18d"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getFileFormat</span> <span class="pre">(int</span> <span class="pre">*fileFormat)</span></span></dt>
+<dd><p>Return the current file format version. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param fileFormat<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> The current file format </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ac2d8ce1f7b0edff85879ffc3748ed1ea"></span><span class="sig-name descname"><span class="pre">cdtDriver</span> <span class="pre">*(*)</span> <span class="pre">createDriver</span> <span class="pre">(void)</span></span></dt>
+<dd><p>Creates a driver that handles simulation on a high level. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Driver handle or <code class="docutils literal notranslate"><span class="pre">NULL</span></code> if an error occurred </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a3826adc2668679c378d5b152b7f0d435"></span><span class="sig-name descname"><span class="pre">void(*)</span> <span class="pre">deleteDriver</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv)</span></span></dt>
+<dd><p>Deletes a driver created by createDriver. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ae3b8ec367a51e00b4937b95406b84daf"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">runSimulation</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">cdtParameterProvider</span> <span class="pre">const</span> <span class="pre">*paramProvider)</span></span></dt>
+<dd><p>Runs a full simulation using the given driver and parameter provider. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param paramProvider<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Callback parameter provider </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1acd82e704bc6fa37e7930fc263f3f1e54"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getNumUnitOp</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">*nUnits)</span></span></dt>
+<dd><p>Returns the number of unit operations. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param nUnits<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of unit operations </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a3bc84a45e4a537664b175b6188b63743"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getNumParTypes</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">*nParTypes)</span></span></dt>
+<dd><p>Returns the number of particle types. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param nParTypes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of particle types </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1afaba8a38eaf4e2693803c349f53aade1"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getNumSensitivities</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">*nSens)</span></span></dt>
+<dd><p>Returns the number of parameter sensitivities. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param nSens<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of parameter sensitivities </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1afa99dc0b6a694761b12a44bf631393e3"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionInlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the solution of the last simulation at unit inlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nPort<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a7958a6ae1827b544c6a96350a5cbcd9c"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionOutlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the solution of the last simulation at unit outlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nPort<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a1cb732a7f062fc2f168f95cf50c88d04"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionBulk</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution of the last simulation of the column bulk phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of radial cells </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ab7a9cafc4d2ded6dda0ae21387191e2a"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionParticle</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution of the last simulation of the column particle liquid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param parType<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1aa757e0b9f814a0b4a9812fe97bf5266a"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionSolid</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nBound,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution of the last simulation of the column particle solid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param parType<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-even">Param nBound<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of bound states </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a97b6b3b263bb05ff140f4abd6d5f8338"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionFlux</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParticleTypes,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution of the last simulation of the column particle flux. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nParticleTypes<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of particle types </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ab7aab5fee1ccdd6b465c4afd20d8a916"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionVolume</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime)</span></span></dt>
+<dd><p>Returns the solution of the last simulation of the unit volume. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a26f3e0643a1588581beec670d6c06342"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionDerivativeInlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the solution derivative of the last simulation at unit inlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nPort<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a0529908a7e74eed93e0e5342f48abfa6"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionDerivativeOutlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the solution derivative of the last simulation at unit outlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nPort<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1aa7cedc28e53487a3eaaf24315f3e8bbc"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionDerivativeBulk</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution derivative of the last simulation of the column bulk phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of radial cells </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a8fbc19d2e7a623977dc955a9bc8160a3"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionDerivativeParticle</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution derivative of the last simulation of the column particle liquid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param parType<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a4ddbf59f51bf0d19af811ed907aa7c14"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionDerivativeSolid</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nBound,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution derivative of the last simulation of the column particle solid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param parType<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-even">Param nBound<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of bound states </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a1ffa62a5eaf08276ed41e0b93d9f29c2"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionDerivativeFlux</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParticleTypes,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the solution derivative of the last simulation of the column particle flux. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nParticleTypes<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of particle types </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ac6e60fc98fd26a156fa552823a3d5a9f"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionDerivativeVolume</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime)</span></span></dt>
+<dd><p>Returns the solution derivative of the last simulation of the unit volume. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a0695b23f7ec4386b12c9163c059330b9"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityInlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the parameter sensitivity of the last simulation at unit inlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nPort<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ac127fddc4873bc3a7872d5df5a469db8"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityOutlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the parameter sensitivity of the last simulation at unit outlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nPort<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1aa4926a8227a309d9304cdbfef6b243b6"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityBulk</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity of the last simulation of the column bulk phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of radial cells </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a8846ed2edcd1b1ab58ef2111bbe2b360"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityParticle</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity of the last simulation of the column particle liquid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param parType<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a5aea2f90b9b4697819c08cc37e672112"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivitySolid</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nBound,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity of the last simulation of the column particle solid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param parType<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-odd">Param nBound<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of bound states </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a9359141ec12e2dee832a039709b33fb1"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityFlux</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParticleTypes,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity of the last simulation of the column particle flux. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nParticleTypes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of particle types </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a3cd78a9a6ddff1b091fbb79379e6fa1e"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityVolume</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime)</span></span></dt>
+<dd><p>Returns the parameter sensitivity of the last simulation of the unit volume. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a9ca8ba7747c168bf66192d99558e5bea"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityDerivativeInlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the parameter sensitivity derivative of the last simulation at unit inlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nPort<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1afd532f767b4f3b1e29923260ef0c2498"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityDerivativeOutlet</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nPort,</span> <span class="pre">int</span> <span class="pre">*nComp)</span></span></dt>
+<dd><p>Returns the parameter sensitivity derivative of the last simulation at unit outlet. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nPort<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1adeead868fa54ef635a0c42de7241c849"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityDerivativeBulk</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity derivative of the last simulation of the column bulk phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of radial cells </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a2e8f4aad17ddf9a18e31ed468c8be335"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityDerivativeParticle</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity derivative of the last simulation of the column particle liquid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param parType<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-odd">Param nComp<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a8f69265e23a8ef0de91647f96d8bbc4a"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityDerivativeSolid</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParShells,</span> <span class="pre">int</span> <span class="pre">*nBound,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension,</span> <span class="pre">bool</span> <span class="pre">*keepParticleSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity derivative of the last simulation of the column particle solid phase. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param parType<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Particle type index </p>
+</dd>
+<dt class="field-odd">Param time<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-odd">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-even">Param nParShells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of particle shells </p>
+</dd>
+<dt class="field-odd">Param nBound<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of bound states </p>
+</dd>
+<dt class="field-even">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-odd">Param keepParticleSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep particle singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1aee4aee6eef26b58c28dbb614bd3b4911"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityDerivativeFlux</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime,</span> <span class="pre">int</span> <span class="pre">*nAxialCells,</span> <span class="pre">int</span> <span class="pre">*nRadialCells,</span> <span class="pre">int</span> <span class="pre">*nParticleTypes,</span> <span class="pre">int</span> <span class="pre">*nComp,</span> <span class="pre">bool</span> <span class="pre">*keepAxialSingletonDimension)</span></span></dt>
+<dd><p>Returns the parameter sensitivity derivative of the last simulation of the column particle flux. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Param nAxialCells<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of axial cells </p>
+</dd>
+<dt class="field-even">Param nRadialCells<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of ports </p>
+</dd>
+<dt class="field-odd">Param nParticleTypes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of particle types </p>
+</dd>
+<dt class="field-even">Param nComp<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of components </p>
+</dd>
+<dt class="field-odd">Param keepAxialSingletonDimension<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Keep axial singleton dimension </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a7dd19710246d33212416b42043ddb9d9"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSensitivityDerivativeVolume</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nTime)</span></span></dt>
+<dd><p>Returns the parameter sensitivity derivative of the last simulation of the unit volume. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nTime<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ab36b8dd46a710849e68ab571e6036757"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastState</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last state of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param state<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-odd">Param nStates<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a3dbb0b0cd7af97957b490b82fc044640"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastStateTimeDerivative</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last time derivative state of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param state<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-odd">Param nStates<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a1be1fac089df70664982c32a7b17cead"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastUnitState</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last state of the unit operation of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param state<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-even">Param nStates<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ad44134e6647623cdbc585fff40896c5a"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastUnitStateTimeDerivative</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last time derivative state of the unit operation of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param state<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-even">Param nStates<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a7c26ce77238afeea61c51a3383a6cb06"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastSensitivityState</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last sensitivity state of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-odd">Param state<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-even">Param nStates<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a52ffe568786e763fc3e2c26da26d10a1"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastSensitivityStateTimeDerivative</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last time derivative sensitivity state of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-odd">Param state<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-even">Param nStates<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a72150d8bb592eb11943642a18e5e2107"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastSensitivityUnitState</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last sensitivity state of the unit operation of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-odd">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-even">Param state<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-odd">Param nStates<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1aea3144f03ff9276ae10bbf79fed09c63"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getLastSensitivityUnitStateTimeDerivative</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">sensIdx,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**state,</span> <span class="pre">int</span> <span class="pre">*nStates)</span></span></dt>
+<dd><p>Returns the last time derivative sensitivity state of the unit operation of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param sensIdx<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Sensitivity ID </p>
+</dd>
+<dt class="field-odd">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-even">Param state<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> State vector pointer </p>
+</dd>
+<dt class="field-odd">Param nStates<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of entries in the state vector </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a52546933aed36fb5230a3c4cc1f21306"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getPrimaryCoordinates</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nCoords)</span></span></dt>
+<dd><p>Returns the primary coordinates of the given unit operation. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nCoords<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of coordinates </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1aa6cceda01e9f84f6959b9a6e682d1f6d"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSecondaryCoordinates</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nCoords)</span></span></dt>
+<dd><p>Returns the secondary coordinates of the given unit operation. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param data<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-even">Param nCoords<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Number of coordinates </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a2ec90d187480aecd6e48ad8710df18b8"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getParticleCoordinates</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">int</span> <span class="pre">unitOpId,</span> <span class="pre">int</span> <span class="pre">parType,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**data,</span> <span class="pre">int</span> <span class="pre">*nCoords)</span></span></dt>
+<dd><p>Returns the secondary coordinates of the given unit operation. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param unitOpId<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> ID of the unit operation whose solution is returned </p>
+</dd>
+<dt class="field-odd">Param parType<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Particle type index </p>
+</dd>
+<dt class="field-even">Param data<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Data array pointer </p>
+</dd>
+<dt class="field-odd">Param nCoords<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of coordinates </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a02368d23d1e20a98a91a75d5125a49e7"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getSolutionTimes</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">double</span> <span class="pre">const</span> <span class="pre">**time,</span> <span class="pre">int</span> <span class="pre">*nTime)</span></span></dt>
+<dd><p>Returns the time points at which the solution was computed. </p>
+<p>Before this function is called, a simulation has to be run successfully. The array pointers are only valid until a new simulation is started. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param time<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Time array pointer </p>
+</dd>
+<dt class="field-odd">Param nTime<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of time points </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1ac13ff536a924e43f0ff19df35c32266a"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getTimeSim</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">double</span> <span class="pre">*timeSim)</span></span></dt>
+<dd><p>Returns the run time of the simulation. </p>
+<p>Before this function is called, a simulation has to be run successfully. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param timeSim<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Simulation run time pointer </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtAPIv1__1__0a2_1a3169f67ba6bdeb54abc9eb003efaf214"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">setTimeout</span> <span class="pre">(cdtDriver</span> <span class="pre">*drv,</span> <span class="pre">double</span> <span class="pre">timeoutSec)</span></span></dt>
+<dd><p>Set a timeout on the current simulator. </p>
+<p>The timeout persists for the full lifetime of the simulator. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param drv<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Driver handle </p>
+</dd>
+<dt class="field-even">Param timeoutSec<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Timeout for a time integration process in seconds. A value smaller or equal to <code class="docutils literal notranslate"><span class="pre">0.0</span></code> means no timeout (default). </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, a negative value indicating the error otherwise </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="parameter-provider">
+<h2>Parameter provider<a class="headerlink" href="#parameter-provider" title="Link to this heading">#</a></h2>
+<p>A caller passes the simulation configuration as a <a class="reference internal" href="#c.cdtParameterProvider" title="cdtParameterProvider"><code class="xref c c-struct docutils literal notranslate"><span class="pre">cdtParameterProvider</span></code></a>, a struct of callbacks that CADET-Core queries for parameter values.</p>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.cdtParameterProvider">
+<span class="target" id="structcdtParameterProvider"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdtParameterProvider</span></span></span><a class="headerlink" href="#c.cdtParameterProvider" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/include/cadet/cadet.h#L203"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>ParameterProvider interface is used for querying parameters and data. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="c var">
+<dt class="sig sig-object c" id="c.cdtParameterProvider.userData">
+<span class="target" id="structcdtParameterProvider_1a36c28b8715e1f76aff3db941d5c626ea"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">userData</span></span></span><a class="headerlink" href="#c.cdtParameterProvider.userData" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/include/cadet/cadet.h#L208"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>User data passed to every callback function. </p>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a883a7036736ad807c374806e30807fe9"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getDouble</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">double</span> <span class="pre">*val)</span></span></dt>
+<dd><p>Returns the value of a parameter of type double. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param val<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Value of the parameter </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1ab517086e6834c3c76479b66872b3e8cc"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getInt</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">*val)</span></span></dt>
+<dd><p>Returns the value of a parameter of type int. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param val<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Value of the parameter </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1ade32a644fc37d1437688dfbbd654d372"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getBool</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">uint8_t</span> <span class="pre">*val)</span></span></dt>
+<dd><p>Returns the value of a parameter of type bool. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param val<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Value of the parameter (<code class="docutils literal notranslate"><span class="pre">0</span></code> if false, <code class="docutils literal notranslate"><span class="pre">1</span></code> if true) </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1ace0a38b6bd8c80c953436a2c124ec186"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getString</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">char</span> <span class="pre">const</span> <span class="pre">**val)</span></span></dt>
+<dd><p>Returns the value of a parameter of type string. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param val<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Value of the parameter (the string is copied internally) </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a2f4fe6e43c3bf88083cfcf3ef413d9ff"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getDoubleArray</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">*numElements,</span> <span class="pre">double</span> <span class="pre">**vals)</span></span></dt>
+<dd><p>Returns a parameter array of type double. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param numElements<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of elements in the array </p>
+</dd>
+<dt class="field-even">Param vals<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Pointer to contiguous array of elements (will be copied internally) </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1aa14f062db4e2e09133aa6e94d3865fd6"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getIntArray</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">*numElements,</span> <span class="pre">int</span> <span class="pre">**vals)</span></span></dt>
+<dd><p>Returns a parameter array of type int. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param numElements<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of elements in the array </p>
+</dd>
+<dt class="field-even">Param vals<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Pointer to contiguous array of elements (will be copied internally) </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a184f3d36aead93d74b3961e36785e81b"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getBoolArray</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">*numElements,</span> <span class="pre">uint8_t</span> <span class="pre">**vals)</span></span></dt>
+<dd><p>Returns a parameter array of type bool. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param numElements<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of elements in the array </p>
+</dd>
+<dt class="field-even">Param vals<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Pointer to contiguous array of elements (will be copied internally) </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1ade404ab8f50a419b744a0ef932f4ab2f"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getStringArray</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">*numElements,</span> <span class="pre">char</span> <span class="pre">const</span> <span class="pre">***vals)</span></span></dt>
+<dd><p>Returns a parameter array of type string. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param numElements<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Number of elements in the array </p>
+</dd>
+<dt class="field-even">Param vals<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Pointer to contiguous array of elements (will be copied internally) </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a7683b10603d36b1536022afa04f01d79"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getDoubleArrayItem</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">idx,</span> <span class="pre">double</span> <span class="pre">*val)</span></span></dt>
+<dd><p>Returns an item of a parameter array of type double. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param idx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Index of the requested element </p>
+</dd>
+<dt class="field-even">Param val<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Value </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1aaf81ebbbfdf82196b40ad831faf5c03d"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getIntArrayItem</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">idx,</span> <span class="pre">int</span> <span class="pre">*val)</span></span></dt>
+<dd><p>Returns an item of a parameter array of type int. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param idx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Index of the requested element </p>
+</dd>
+<dt class="field-even">Param val<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Value </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a7ea9199dfd194a875d7976c0dee9a3b7"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getBoolArrayItem</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">idx,</span> <span class="pre">uint8_t</span> <span class="pre">*val)</span></span></dt>
+<dd><p>Returns an item of a parameter array of type bool. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param idx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Index of the requested element </p>
+</dd>
+<dt class="field-even">Param val<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Value </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a5b764b2e0eba3c2ee79b3e1dcea56503"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">getStringArrayItem</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">int</span> <span class="pre">idx,</span> <span class="pre">char</span> <span class="pre">const</span> <span class="pre">**val)</span></span></dt>
+<dd><p>Returns an item of a parameter array of type string. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param idx<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Index of the requested element </p>
+</dd>
+<dt class="field-even">Param val<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[out]</strong> Value (will be copied internally) </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a4af0c0621ccc28cc9eeb705c21469548"></span><span class="sig-name descname"><span class="pre">int(*)</span> <span class="pre">exists</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*elemName)</span></span></dt>
+<dd><p>Checks whether a given parameter or scope exists. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param elemName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter or scope </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Non-zero if the parameter exists, otherwise <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a8436790afa5f9538a0f53a49eb5cda8d"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">isArray</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName,</span> <span class="pre">uint8_t</span> <span class="pre">*res)</span></span></dt>
+<dd><p>Checks whether a given parameter is an array. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Param res<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[out]</strong> Non-zero if the parameter is an array, otherwise <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1abdc4d77bd29c471a11685fe02f9baa8b"></span><span class="sig-name descname"><span class="pre">int(*)</span> <span class="pre">numElements</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*paramName)</span></span></dt>
+<dd><p>Returns the number of elements (of an array) in a given field. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param paramName<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the parameter </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Number of elements in the given field (or non-positive number if field does not exist) </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a60f549b1567ad0a2e48bdcb38ad468fe"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">pushScope</span> <span class="pre">(void</span> <span class="pre">*userData,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*scope)</span></span></dt>
+<dd><p>Changes to a given namespace subscope. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Param scope<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the scope </p>
+</dd>
+<dt class="field-odd">Return<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c var">
+<dt class="sig sig-object c">
+<span class="target" id="structcdtParameterProvider_1a5c3f4dc574513d22f57b27c21d89c282"></span><span class="sig-name descname"><span class="pre">cdtResult(*)</span> <span class="pre">popScope</span> <span class="pre">(void</span> <span class="pre">*userData)</span></span></dt>
+<dd><p>Changes to the parent of the current namespace scope. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param userData<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> User supplied data </p>
+</dd>
+<dt class="field-even">Return<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">cdtOK</span></code> on success, <code class="docutils literal notranslate"><span class="pre">cdtError</span></code> on error </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="logging">
+<h2>Logging<a class="headerlink" href="#logging" title="Link to this heading">#</a></h2>
+<dl class="c type">
+<dt class="sig sig-object c">
+<span class="target" id="cadet_8h_1a9c52402f53286f53c4b0a4b65e80c7cd"></span><span class="sig-name descname"><span class="pre">void(*)</span> <span class="pre">cdtLogHandler</span> <span class="pre">(const</span> <span class="pre">char</span> <span class="pre">*file,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*func,</span> <span class="pre">const</span> <span class="pre">unsigned</span> <span class="pre">int</span> <span class="pre">line,</span> <span class="pre">int</span> <span class="pre">lvl,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*lvlStr,</span> <span class="pre">const</span> <span class="pre">char</span> <span class="pre">*message)</span></span></dt>
+<dd><p>Callback for each log message. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Param file<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Name of the file </p>
+</dd>
+<dt class="field-even">Param func<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Name of the function </p>
+</dd>
+<dt class="field-odd">Param line<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Line number </p>
+</dd>
+<dt class="field-even">Param lvl<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Log level encoding the severity of the message </p>
+</dd>
+<dt class="field-odd">Param lvlStr<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>[in]</strong> Name of the log level </p>
+</dd>
+<dt class="field-even">Param message<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>[in]</strong> Actual log message </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtSetLogReceiver">
+<span class="target" id="cadet_8h_1a3e38de2c4e0ec2735fc0c24e4b9e16de"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdtSetLogReceiver</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">cdtLogHandler</span></span><span class="w"> </span><span class="n"><span class="pre">recv</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtSetLogReceiver" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/src/libcadet/Logging.cpp#L98"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Sets the log receiver replacing any previously set receiver. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>recv</strong> – <strong>[in]</strong> Pointer to handler implementation or <code class="docutils literal notranslate"><span class="pre">NULL</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtSetLogLevel">
+<span class="target" id="cadet_8h_1a4948cbe70a29b57871e9d312173957c3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdtSetLogLevel</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="n"><span class="pre">lvl</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtSetLogLevel" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/src/libcadet/Logging.cpp#L112"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Sets the log level. </p>
+<p>All messages on a lower log level (i.e., higher severity or information content) are filtered out. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lvl</strong> – <strong>[in]</strong> New log level </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtGetLogLevel">
+<span class="target" id="cadet_8h_1a418580f21425bf43407254fc2c579d07"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cdtGetLogLevel</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtGetLogLevel" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/src/libcadet/Logging.cpp#L117"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Returns the current log level. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Current log level </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="library-information">
+<h2>Library information<a class="headerlink" href="#library-information" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtGetLibraryVersion">
+<span class="target" id="cadet_8h_1acab2f9a0447afe4b61bb9217723c4aea"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">cdtGetLibraryVersion</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtGetLibraryVersion" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/include/cadet/cadet.h#L35"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Returns the version string of the libcadet library. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Version string </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtGetLatestCAPIVersion">
+<span class="target" id="cadet_8h_1aafd6528f49c4645c3933acb6e063d875"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">cdtGetLatestCAPIVersion</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtGetLatestCAPIVersion" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/include/cadet/cadet.h#L85"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Returns the latest C-API version implemented by CADET. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>C-API Version number </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtGetLibraryCommitHash">
+<span class="target" id="cadet_8h_1a8a771b95804b8203993fbb2e3afc0702"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">cdtGetLibraryCommitHash</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtGetLibraryCommitHash" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/include/cadet/cadet.h#L41"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Returns the git commit hash of the source which was used to build the binaries. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Git commit hash as string </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.cdtGetLibraryBuildType">
+<span class="target" id="cadet_8h_1a1ab510489d5fad5a711defcf804602dc"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">cdtGetLibraryBuildType</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#c.cdtGetLibraryBuildType" title="Link to this definition">#</a><br /><a class="reference external" href="https://github.com/cadet/CADET-Core/blob/master/include/cadet/cadet.h#L61"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Returns the build type (Debug, Release, RelWithDebInfo, RelMinSize). </p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Build type </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="simulation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Simulation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="unit_operations.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Unit operations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entry-point">Entry point</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetAPIv1_1_0a2"><code class="docutils literal notranslate"><span class="pre">cdtGetAPIv1_1_0a2()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtAPIv1_1_0a2"><code class="docutils literal notranslate"><span class="pre">cdtAPIv1_1_0a2</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameter-provider">Parameter provider</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtParameterProvider"><code class="docutils literal notranslate"><span class="pre">cdtParameterProvider</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtParameterProvider.userData"><code class="docutils literal notranslate"><span class="pre">userData</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">Logging</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtSetLogReceiver"><code class="docutils literal notranslate"><span class="pre">cdtSetLogReceiver()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtSetLogLevel"><code class="docutils literal notranslate"><span class="pre">cdtSetLogLevel()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLogLevel"><code class="docutils literal notranslate"><span class="pre">cdtGetLogLevel()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#library-information">Library information</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLibraryVersion"><code class="docutils literal notranslate"><span class="pre">cdtGetLibraryVersion()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLatestCAPIVersion"><code class="docutils literal notranslate"><span class="pre">cdtGetLatestCAPIVersion()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLibraryCommitHash"><code class="docutils literal notranslate"><span class="pre">cdtGetLibraryCommitHash()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.cdtGetLibraryBuildType"><code class="docutils literal notranslate"><span class="pre">cdtGetLibraryBuildType()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By CADET-Core Authors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2008-2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

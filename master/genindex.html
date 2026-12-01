@@ -328,6 +328,17 @@
 <li class="toctree-l2"><a class="reference internal" href="developer_guide/release_strategy.html">Code development and release strategy</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api_reference.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/c_api.html">C-API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/unit_operations.html">Unit operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/particle_models.html">Particle models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/binding_models.html">Binding models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/reaction_models.html">Reaction models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/exchange_models.html">Exchange models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/parameter_dependences.html">Parameter dependences</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference external" href="https://cadet.github.io/CADET-Match/master/index.html">CADET-Match</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="publications.html">Publications</a></li>
@@ -516,8 +527,933 @@
 <h1 id="index">Index</h1>
 
 <div class="genindex-jumpbox">
+ <a href="#C"><strong>C</strong></a>
  
 </div>
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilderE">cadet::IModelBuilder (C++ class)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder12createSystemER18IParameterProvider">cadet::IModelBuilder::createSystem (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder12createSystemEv">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder19createUnitOperationER18IParameterProvider9UnitOpIdx">cadet::IModelBuilder::createUnitOperation (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder13destroySystemEP12IModelSystem">cadet::IModelBuilder::destroySystem (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder20destroyUnitOperationEP6IModel">cadet::IModelBuilder::destroyUnitOperation (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder12detachSystemEPK12IModelSystem">cadet::IModelBuilder::detachSystem (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder28registerExternalFunctionTypeERKNSt6stringENSt8functionIFP17IExternalFunctionvEEE">cadet::IModelBuilder::registerExternalFunctionType (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilder17registerInletTypeERKNSt6stringENSt8functionIFP13IInletProfilevEEE">cadet::IModelBuilder::registerInletType (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet13IModelBuilderD0Ev">cadet::IModelBuilder::~IModelBuilder (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystemE">cadet::IModelSystem (C++ class)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem19addExternalFunctionER17IExternalFunction">cadet::IModelSystem::addExternalFunction (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem8addModelEP6IModel">cadet::IModelSystem::addModel (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem21getAllParameterValuesEv">cadet::IModelSystem::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem19getExternalFunctionEj">cadet::IModelSystem::getExternalFunction (C++ function)</a>, <a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem19getExternalFunctionEj">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem8getModelEj">cadet::IModelSystem::getModel (C++ function)</a>, <a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem8getModelEj">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem20getModelStateOffsetsE9UnitOpIdx">cadet::IModelSystem::getModelStateOffsets (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem18getParameterDoubleERK11ParameterId">cadet::IModelSystem::getParameterDouble (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem21getUnitOperationModelEj">cadet::IModelSystem::getUnitOperationModel (C++ function)</a>, <a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem21getUnitOperationModelEj">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem12hasParameterERK11ParameterId">cadet::IModelSystem::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem18maxUnitOperationIdEv">cadet::IModelSystem::maxUnitOperationId (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem20numExternalFunctionsEv">cadet::IModelSystem::numExternalFunctions (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet12IModelSystem9numModelsEv">cadet::IModelSystem::numModels (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem22removeExternalFunctionEPK17IExternalFunction">cadet::IModelSystem::removeExternalFunction (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem11removeModelE9UnitOpIdx">cadet::IModelSystem::removeModel (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet12IModelSystem11removeModelEPK6IModel">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystem12setParameterERK11ParameterIdb">cadet::IModelSystem::setParameter (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet12IModelSystem12setParameterERK11ParameterIdd">[1]</a>, <a href="api/simulation.html#_CPPv4N5cadet12IModelSystem12setParameterERK11ParameterIdi">[2]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet12IModelSystemD0Ev">cadet::IModelSystem::~IModelSystem (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProviderE">cadet::IParameterProvider (C++ class)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider6existsERKNSt6stringE">cadet::IParameterProvider::exists (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider7getBoolERKNSt6stringE">cadet::IParameterProvider::getBool (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider12getBoolArrayERKNSt6stringE">cadet::IParameterProvider::getBoolArray (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider9getDoubleERKNSt6stringE">cadet::IParameterProvider::getDouble (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider14getDoubleArrayERKNSt6stringE">cadet::IParameterProvider::getDoubleArray (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider6getIntERKNSt6stringE">cadet::IParameterProvider::getInt (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider11getIntArrayERKNSt6stringE">cadet::IParameterProvider::getIntArray (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider9getStringERKNSt6stringE">cadet::IParameterProvider::getString (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider14getStringArrayERKNSt6stringE">cadet::IParameterProvider::getStringArray (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider9getUint64ERKNSt6stringE">cadet::IParameterProvider::getUint64 (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider14getUint64ArrayERKNSt6stringE">cadet::IParameterProvider::getUint64Array (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider7isArrayERKNSt6stringE">cadet::IParameterProvider::isArray (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider11numElementsERKNSt6stringE">cadet::IParameterProvider::numElements (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider8popScopeEv">cadet::IParameterProvider::popScope (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProvider9pushScopeERKNSt6stringE">cadet::IParameterProvider::pushScope (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet18IParameterProviderD0Ev">cadet::IParameterProvider::~IParameterProvider (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulatorE">cadet::ISimulator (C++ class)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator21applyInitialConditionEPCKd">cadet::ISimulator::applyInitialCondition (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator21applyInitialConditionEPCKdPCKd">[1]</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator21applyInitialConditionEv">[2]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator37applyInitialConditionFwdSensitivitiesEPCPCKdPCPCKd">cadet::ISimulator::applyInitialConditionFwdSensitivities (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator15clearSensParamsEv">cadet::ISimulator::clearSensParams (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator9configureER18IParameterProvider">cadet::ISimulator::configure (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator23configureTimeIntegratorEddRKNSt6vectorIdEEjd">cadet::ISimulator::configureTimeIntegrator (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator23configureTimeIntegratorEdddjd">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator21getAllParameterValuesEv">cadet::ISimulator::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator20getLastSensitivitiesERj">cadet::ISimulator::getLastSensitivities (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator29getLastSensitivityDerivativesERj">cadet::ISimulator::getLastSensitivityDerivatives (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator15getLastSolutionERj">cadet::ISimulator::getLastSolution (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator25getLastSolutionDerivativeERj">cadet::ISimulator::getLastSolutionDerivative (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator16getSolutionTimesEv">cadet::ISimulator::getSolutionTimes (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator25getSolutionTimesUnitStateEv">cadet::ISimulator::getSolutionTimesUnitState (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator12hasParameterERK11ParameterId">cadet::ISimulator::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator26initializeFwdSensitivitiesEPCPCKdPCPCKd">cadet::ISimulator::initializeFwdSensitivities (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator26initializeFwdSensitivitiesEv">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator15initializeModelER12IModelSystem">cadet::ISimulator::initializeModel (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator9integrateEv">cadet::ISimulator::integrate (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator13integrateStepEdRd">cadet::ISimulator::integrateStep (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator22lastSimulationDurationEv">cadet::ISimulator::lastSimulationDuration (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator5modelEv">cadet::ISimulator::model (C++ function)</a>, <a href="api/simulation.html#_CPPv4NK5cadet10ISimulator5modelEv">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator7numDofsEv">cadet::ISimulator::numDofs (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator13numSensParamsEv">cadet::ISimulator::numSensParams (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator17prepareIntegratorEv">cadet::ISimulator::prepareIntegrator (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator11reconfigureER18IParameterProvider">cadet::ISimulator::reconfigure (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator16reconfigureModelER18IParameterProvider">cadet::ISimulator::reconfigureModel (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator16reconfigureModelER18IParameterProviderj">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator12reinitializeEd">cadet::ISimulator::reinitialize (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator25setAbsoluteErrorToleranceERKNSt6vectorIdEE">cadet::ISimulator::setAbsoluteErrorTolerance (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator25setAbsoluteErrorToleranceEd">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator26setAlgebraicErrorToleranceEd">cadet::ISimulator::setAlgebraicErrorTolerance (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator27setConsistentInitializationE24ConsistentInitialization">cadet::ISimulator::setConsistentInitialization (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator31setConsistentInitializationSensE24ConsistentInitialization">cadet::ISimulator::setConsistentInitializationSens (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator19setInitialConditionER18IParameterProvider">cadet::ISimulator::setInitialCondition (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator18setInitialStepSizeERKNSt6vectorIdEE">cadet::ISimulator::setInitialStepSize (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator18setInitialStepSizeEd">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator22setMaxConvergenceFailsEj">cadet::ISimulator::setMaxConvergenceFails (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator20setMaxErrorTestFailsEj">cadet::ISimulator::setMaxErrorTestFails (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator15setMaximumStepsEj">cadet::ISimulator::setMaximumSteps (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator18setMaximumStepSizeEd">cadet::ISimulator::setMaximumStepSize (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator21setMaxNewtonIterationEj">cadet::ISimulator::setMaxNewtonIteration (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator25setMaxSensNewtonIterationEj">cadet::ISimulator::setMaxSensNewtonIteration (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator23setNotificationCallbackEP21INotificationCallback">cadet::ISimulator::setNotificationCallback (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator13setNumThreadsEj">cadet::ISimulator::setNumThreads (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator17setParameterValueERK11ParameterIdd">cadet::ISimulator::setParameterValue (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator25setRelativeErrorToleranceEd">cadet::ISimulator::setRelativeErrorTolerance (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator29setRelativeErrorToleranceSensEd">cadet::ISimulator::setRelativeErrorToleranceSens (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator15setSectionTimesERKNSt6vectorIdEE">cadet::ISimulator::setSectionTimes (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator15setSectionTimesERKNSt6vectorIdEERKNSt6vectorIbEE">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator21setSensitiveParameterEPK11ParameterIdPKdjd">cadet::ISimulator::setSensitiveParameter (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator21setSensitiveParameterEPK11ParameterIdjd">[1]</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator21setSensitiveParameterERK11ParameterId">[2]</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator21setSensitiveParameterERK11ParameterIdd">[3]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator28setSensitiveParameterFactorsEjPKd">cadet::ISimulator::setSensitiveParameterFactors (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator26setSensitiveParameterValueERK11ParameterIdd">cadet::ISimulator::setSensitiveParameterValue (C++ function)</a>, <a href="api/simulation.html#_CPPv4N5cadet10ISimulator26setSensitiveParameterValueEjd">[1]</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator26setSensitivityErrorControlEb">cadet::ISimulator::setSensitivityErrorControl (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator28setSensitivityErrorToleranceEdPKd">cadet::ISimulator::setSensitivityErrorTolerance (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator19setSolutionRecorderEP17ISolutionRecorder">cadet::ISimulator::setSolutionRecorder (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator16setSolutionTimesERKNSt6vectorIdEE">cadet::ISimulator::setSolutionTimes (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator25setSolutionTimesUnitStateERKNSt6vectorIdEE">cadet::ISimulator::setSolutionTimesUnitState (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator28skipConsistentInitializationEv">cadet::ISimulator::skipConsistentInitialization (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulator29stoppedByNotificationCallbackEv">cadet::ISimulator::stoppedByNotificationCallback (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4NK5cadet10ISimulator23totalSimulationDurationEv">cadet::ISimulator::totalSimulationDuration (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet10ISimulatorD0Ev">cadet::ISimulator::~ISimulator (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorderE">cadet::ISolutionRecorder (C++ class)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder16beginSensitivityERK11ParameterIdj">cadet::ISolutionRecorder::beginSensitivity (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder26beginSensitivityDerivativeERK11ParameterIdj">cadet::ISolutionRecorder::beginSensitivityDerivative (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder13beginSolutionEv">cadet::ISolutionRecorder::beginSolution (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder23beginSolutionDerivativeEv">cadet::ISolutionRecorder::beginSolutionDerivative (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder13beginTimestepEdb">cadet::ISolutionRecorder::beginTimestep (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder18beginUnitOperationE9UnitOpIdxRK6IModelRK17ISolutionExporter">cadet::ISolutionRecorder::beginUnitOperation (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder5clearEv">cadet::ISolutionRecorder::clear (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder14endSensitivityERK11ParameterIdj">cadet::ISolutionRecorder::endSensitivity (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder24endSensitivityDerivativeERK11ParameterIdj">cadet::ISolutionRecorder::endSensitivityDerivative (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder11endSolutionEv">cadet::ISolutionRecorder::endSolution (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder21endSolutionDerivativeEv">cadet::ISolutionRecorder::endSolutionDerivative (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder11endTimestepEv">cadet::ISolutionRecorder::endTimestep (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder16endUnitOperationEv">cadet::ISolutionRecorder::endUnitOperation (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder18integratorMetaDataERK8IDASMeta">cadet::ISolutionRecorder::integratorMetaData (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder22notifyIntegrationStartEjjj">cadet::ISolutionRecorder::notifyIntegrationStart (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder7prepareEjjj">cadet::ISolutionRecorder::prepare (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorder22unitOperationStructureE9UnitOpIdxRK6IModelRK17ISolutionExporter">cadet::ISolutionRecorder::unitOperationStructure (C++ function)</a>
+</li>
+      <li><a href="api/simulation.html#_CPPv4N5cadet17ISolutionRecorderD0Ev">cadet::ISolutionRecorder::~ISolutionRecorder (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperationE">cadet::IUnitOperation (C++ class)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation21applyInitialConditionERK15SimulationState">cadet::IUnitOperation::applyInitialCondition (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation13canAccumulateEv">cadet::IUnitOperation::canAccumulate (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation15clearSensParamsEv">cadet::IUnitOperation::clearSensParams (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation9configureER18IParameterProvider">cadet::IUnitOperation::configure (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation28configureModelDiscretizationER18IParameterProviderRK13IConfigHelper">cadet::IUnitOperation::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation28consistentInitialSensitivityERK14SimulationTimeRK20ConstSimulationStateRNSt6vectorIPdEERNSt6vectorIPdEEPCK6activeRN4util18ThreadLocalStorageE">cadet::IUnitOperation::consistentInitialSensitivity (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation22consistentInitialStateERK14SimulationTimePCdRK16AdJacobianParamsdRN4util18ThreadLocalStorageE">cadet::IUnitOperation::consistentInitialState (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation31consistentInitialTimeDerivativeERK14SimulationTimePKdPCdRN4util18ThreadLocalStorageE">cadet::IUnitOperation::consistentInitialTimeDerivative (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation14expandErrorTolEPKdjPd">cadet::IUnitOperation::expandErrorTol (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation8hasInletEv">cadet::IUnitOperation::hasInlet (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation9hasOutletEv">cadet::IUnitOperation::hasOutlet (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation27initializeSensitivityStatesERKNSt6vectorIPdEE">cadet::IUnitOperation::initializeSensitivityStates (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation8jacobianERK14SimulationTimeRK20ConstSimulationStatePCdRK16AdJacobianParamsRN4util18ThreadLocalStorageE">cadet::IUnitOperation::jacobian (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation32leanConsistentInitialSensitivityERK14SimulationTimeRK20ConstSimulationStateRNSt6vectorIPdEERNSt6vectorIPdEEPCK6activeRN4util18ThreadLocalStorageE">cadet::IUnitOperation::leanConsistentInitialSensitivity (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation26leanConsistentInitialStateERK14SimulationTimePCdRK16AdJacobianParamsdRN4util18ThreadLocalStorageE">cadet::IUnitOperation::leanConsistentInitialState (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation35leanConsistentInitialTimeDerivativeEdPCKdPCdPCdRN4util18ThreadLocalStorageE">cadet::IUnitOperation::leanConsistentInitialTimeDerivative (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation11linearSolveEdddPCdPCKdRK20ConstSimulationState">cadet::IUnitOperation::linearSolve (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation24localInletComponentIndexEj">cadet::IUnitOperation::localInletComponentIndex (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation25localInletComponentStrideEj">cadet::IUnitOperation::localInletComponentStride (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation25localOutletComponentIndexEj">cadet::IUnitOperation::localOutletComponentIndex (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation26localOutletComponentStrideEj">cadet::IUnitOperation::localOutletComponentStride (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation30multiplyWithDerivativeJacobianERK14SimulationTimeRK20ConstSimulationStatePKdPd">cadet::IUnitOperation::multiplyWithDerivativeJacobian (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation20multiplyWithJacobianERK14SimulationTimeRK20ConstSimulationStatePKdddPd">cadet::IUnitOperation::multiplyWithJacobian (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation36notifyDiscontinuousSectionTransitionEdjRK20ConstSimulationStateRK16AdJacobianParams">cadet::IUnitOperation::notifyDiscontinuousSectionTransition (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation13numComponentsEv">cadet::IUnitOperation::numComponents (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation7numDofsEv">cadet::IUnitOperation::numDofs (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation13numInletPortsEv">cadet::IUnitOperation::numInletPorts (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation14numOutletPortsEv">cadet::IUnitOperation::numOutletPorts (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation11numPureDofsEv">cadet::IUnitOperation::numPureDofs (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation13numSensParamsEv">cadet::IUnitOperation::numSensParams (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation16prepareADvectorsERK16AdJacobianParams">cadet::IUnitOperation::prepareADvectors (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation20readInitialConditionER18IParameterProvider">cadet::IUnitOperation::readInitialCondition (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation14reportSolutionER17ISolutionRecorderPCKd">cadet::IUnitOperation::reportSolution (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation23reportSolutionStructureER17ISolutionRecorder">cadet::IUnitOperation::reportSolutionStructure (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation14requiredADdirsEv">cadet::IUnitOperation::requiredADdirs (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation8residualERK14SimulationTimeRK20ConstSimulationStatePCdRN4util18ThreadLocalStorageE">cadet::IUnitOperation::residual (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation21residualSensFwdAdOnlyERK14SimulationTimeRK20ConstSimulationStatePC6activeRN4util18ThreadLocalStorageE">cadet::IUnitOperation::residualSensFwdAdOnly (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation22residualSensFwdCombineERK14SimulationTimeRK20ConstSimulationStateRKNSt6vectorIPKdEERKNSt6vectorIPKdEERKNSt6vectorIPdEEPK6activePCdPCdPCd">cadet::IUnitOperation::residualSensFwdCombine (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation27residualSensFwdWithJacobianERK14SimulationTimeRK20ConstSimulationStateRK16AdJacobianParamsRN4util18ThreadLocalStorageE">cadet::IUnitOperation::residualSensFwdWithJacobian (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation20residualWithJacobianERK14SimulationTimeRK20ConstSimulationStatePCdRK16AdJacobianParamsRN4util18ThreadLocalStorageE">cadet::IUnitOperation::residualWithJacobian (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation20setExternalFunctionsEPP17IExternalFunctionj">cadet::IUnitOperation::setExternalFunctions (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation12setFlowRatesEPK6activePK6active">cadet::IUnitOperation::setFlowRates (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation15setSectionTimesEPKdPKbj">cadet::IUnitOperation::setSectionTimes (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation21setSensitiveParameterERK11ParameterIdjd">cadet::IUnitOperation::setSensitiveParameter (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet14IUnitOperation26setSensitiveParameterValueERK11ParameterIdd">cadet::IUnitOperation::setSensitiveParameterValue (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation21threadLocalMemorySizeEv">cadet::IUnitOperation::threadLocalMemorySize (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet14IUnitOperation6usesADEv">cadet::IUnitOperation::usesAD (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBaseE">cadet::model::BindingModelBase (C++ class)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase11_hasDynamicE">cadet::model::BindingModelBase::_hasDynamic (C++ member)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase19_hasQuasiStationaryE">cadet::model::BindingModelBase::_hasQuasiStationary (C++ member)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase13_nBoundStatesE">cadet::model::BindingModelBase::_nBoundStates (C++ member)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase6_nCompE">cadet::model::BindingModelBase::_nComp (C++ member)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase11_parametersE">cadet::model::BindingModelBase::_parameters (C++ member)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase26_reactionQuasistationarityE">cadet::model::BindingModelBase::_reactionQuasistationarity (C++ member)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdx">cadet::model::BindingModelBase::configure (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase13configureImplER18IParameterProvider9UnitOpIdx15ParticleTypeIdx">cadet::model::BindingModelBase::configureImpl (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase28configureModelDiscretizationER18IParameterProviderjPKjPKj">cadet::model::BindingModelBase::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase31fillBoundPhaseInitialParametersEP11ParameterId9UnitOpIdx15ParticleTypeIdx">cadet::model::BindingModelBase::fillBoundPhaseInitialParameters (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase21getAllParameterValuesEv">cadet::model::BindingModelBase::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase12getParameterERK11ParameterId">cadet::model::BindingModelBase::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase19hasDynamicReactionsEv">cadet::model::BindingModelBase::hasDynamicReactions (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase12hasParameterERK11ParameterId">cadet::model::BindingModelBase::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase27hasQuasiStationaryReactionsEv">cadet::model::BindingModelBase::hasQuasiStationaryReactions (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase7hasSaltEv">cadet::model::BindingModelBase::hasSalt (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase26implementsAnalyticJacobianEv">cadet::model::BindingModelBase::implementsAnalyticJacobian (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase26postConsistentInitialStateEdjRK14ColumnPositionPdPKd21LinearBufferAllocator">cadet::model::BindingModelBase::postConsistentInitialState (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase25preConsistentInitialStateEdjRK14ColumnPositionPdPKd21LinearBufferAllocator">cadet::model::BindingModelBase::preConsistentInitialState (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase25reactionQuasiStationarityEv">cadet::model::BindingModelBase::reactionQuasiStationarity (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase14requiredADdirsEv">cadet::model::BindingModelBase::requiredADdirs (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase21requiresConfigurationEv">cadet::model::BindingModelBase::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase17requiresWorkspaceEv">cadet::model::BindingModelBase::requiresWorkspace (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase20setExternalFunctionsEPP17IExternalFunctionj">cadet::model::BindingModelBase::setExternalFunctions (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model16BindingModelBase12setParameterERK11ParameterIdi">cadet::model::BindingModelBase::setParameter (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase18supportsMultistateEv">cadet::model::BindingModelBase::supportsMultistate (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase18supportsNonBindingEv">cadet::model::BindingModelBase::supportsNonBinding (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase35timeDerivativeQuasiStationaryFluxesEdjRK14ColumnPositionPKdPKdPd21LinearBufferAllocator">cadet::model::BindingModelBase::timeDerivativeQuasiStationaryFluxes (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase39usesParamProviderInDiscretizationConfigEv">cadet::model::BindingModelBase::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model16BindingModelBase13workspaceSizeEjjPKj">cadet::model::BindingModelBase::workspaceSize (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBaseE">cadet::model::DynamicReactionModelBase (C++ class)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase12_boundOffsetE">cadet::model::DynamicReactionModelBase::_boundOffset (C++ member)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase13_nBoundStatesE">cadet::model::DynamicReactionModelBase::_nBoundStates (C++ member)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase6_nCompE">cadet::model::DynamicReactionModelBase::_nComp (C++ member)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase11_parametersE">cadet::model::DynamicReactionModelBase::_parameters (C++ member)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase26_reactionQuasistationarityE">cadet::model::DynamicReactionModelBase::_reactionQuasistationarity (C++ member)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdx">cadet::model::DynamicReactionModelBase::configure (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase13configureImplER18IParameterProvider9UnitOpIdx15ParticleTypeIdx">cadet::model::DynamicReactionModelBase::configureImpl (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase28configureModelDiscretizationER18IParameterProviderjPKjPKj">cadet::model::DynamicReactionModelBase::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model24DynamicReactionModelBase21getAllParameterValuesEv">cadet::model::DynamicReactionModelBase::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase12getParameterERK11ParameterId">cadet::model::DynamicReactionModelBase::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model24DynamicReactionModelBase12hasParameterERK11ParameterId">cadet::model::DynamicReactionModelBase::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model24DynamicReactionModelBase27hasQuasiStationaryReactionsEv">cadet::model::DynamicReactionModelBase::hasQuasiStationaryReactions (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase21readQuasiStationarityER18IParameterProvider">cadet::model::DynamicReactionModelBase::readQuasiStationarity (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model24DynamicReactionModelBase21requiresConfigurationEv">cadet::model::DynamicReactionModelBase::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase20setExternalFunctionsEPP17IExternalFunctionj">cadet::model::DynamicReactionModelBase::setExternalFunctions (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model24DynamicReactionModelBase12setParameterERK11ParameterIdi">cadet::model::DynamicReactionModelBase::setParameter (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model24DynamicReactionModelBase39usesParamProviderInDiscretizationConfigEv">cadet::model::DynamicReactionModelBase::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModelE">cadet::model::IBindingModel (C++ class)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel16analyticJacobianEdjRK14ColumnPositionPKdiN6linalg10BandMatrix11RowIteratorE21LinearBufferAllocator">cadet::model::IBindingModel::analyticJacobian (C++ function)</a>, <a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel16analyticJacobianEdjRK14ColumnPositionPKdiN6linalg22DenseBandedRowIteratorE21LinearBufferAllocator">[1]</a>, <a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel16analyticJacobianEdjRK14ColumnPositionPKdiN6linalg28BandedEigenSparseRowIteratorE21LinearBufferAllocator">[2]</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModel9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdx">cadet::model::IBindingModel::configure (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModel28configureModelDiscretizationER18IParameterProviderjPKjPKj">cadet::model::IBindingModel::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel13dependsOnTimeEv">cadet::model::IBindingModel::dependsOnTime (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel31fillBoundPhaseInitialParametersEP11ParameterId9UnitOpIdx15ParticleTypeIdx">cadet::model::IBindingModel::fillBoundPhaseInitialParameters (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel4fluxEdjRK14ColumnPositionPK6activePK6activeP6active21LinearBufferAllocator20WithParamSensitivity">cadet::model::IBindingModel::flux (C++ function)</a>, <a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel4fluxEdjRK14ColumnPositionPK6activePK6activeP6active21LinearBufferAllocator23WithoutParamSensitivity">[1]</a>, <a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel4fluxEdjRK14ColumnPositionPKdPKdP6active21LinearBufferAllocator">[2]</a>, <a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel4fluxEdjRK14ColumnPositionPKdPKdPd21LinearBufferAllocator">[3]</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel21getAllParameterValuesEv">cadet::model::IBindingModel::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModel12getParameterERK11ParameterId">cadet::model::IBindingModel::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel19hasDynamicReactionsEv">cadet::model::IBindingModel::hasDynamicReactions (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel12hasParameterERK11ParameterId">cadet::model::IBindingModel::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel27hasQuasiStationaryReactionsEv">cadet::model::IBindingModel::hasQuasiStationaryReactions (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel7hasSaltEv">cadet::model::IBindingModel::hasSalt (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel4nameEv">cadet::model::IBindingModel::name (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel26postConsistentInitialStateEdjRK14ColumnPositionPdPKd21LinearBufferAllocator">cadet::model::IBindingModel::postConsistentInitialState (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel25preConsistentInitialStateEdjRK14ColumnPositionPdPKd21LinearBufferAllocator">cadet::model::IBindingModel::preConsistentInitialState (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel25reactionQuasiStationarityEv">cadet::model::IBindingModel::reactionQuasiStationarity (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel14requiredADdirsEv">cadet::model::IBindingModel::requiredADdirs (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel21requiresConfigurationEv">cadet::model::IBindingModel::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel17requiresWorkspaceEv">cadet::model::IBindingModel::requiresWorkspace (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModel20setExternalFunctionsEPP17IExternalFunctionj">cadet::model::IBindingModel::setExternalFunctions (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModel12setParameterERK11ParameterIdb">cadet::model::IBindingModel::setParameter (C++ function)</a>, <a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModel12setParameterERK11ParameterIdd">[1]</a>, <a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModel12setParameterERK11ParameterIdi">[2]</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel18supportsMultistateEv">cadet::model::IBindingModel::supportsMultistate (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel18supportsNonBindingEv">cadet::model::IBindingModel::supportsNonBinding (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel35timeDerivativeQuasiStationaryFluxesEdjRK14ColumnPositionPKdPKdPd21LinearBufferAllocator">cadet::model::IBindingModel::timeDerivativeQuasiStationaryFluxes (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel39usesParamProviderInDiscretizationConfigEv">cadet::model::IBindingModel::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4NK5cadet5model13IBindingModel13workspaceSizeEjjPKj">cadet::model::IBindingModel::workspaceSize (C++ function)</a>
+</li>
+      <li><a href="api/binding_models.html#_CPPv4N5cadet5model13IBindingModelD0Ev">cadet::model::IBindingModel::~IBindingModel (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModelE">cadet::model::IDynamicReactionModel (C++ class)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticEquilibriumJacobianEdjRK14ColumnPositionKjPKdRjjN6linalg10BandMatrix11RowIteratorE21LinearBufferAllocator">cadet::model::IDynamicReactionModel::analyticEquilibriumJacobian (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticEquilibriumJacobianEdjRK14ColumnPositionKjPKdRjjN6linalg22DenseBandedRowIteratorE21LinearBufferAllocator">[1]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticEquilibriumJacobianEdjRK14ColumnPositionKjPKdRjjN6linalg23BandedSparseRowIteratorE21LinearBufferAllocator">[2]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticEquilibriumJacobianEdjRK14ColumnPositionKjPKdRjjN6linalg28BandedEigenSparseRowIteratorE21LinearBufferAllocator">[3]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel19analyticJacobianAddEdjRK14ColumnPositionKjPKddN6linalg10BandMatrix11RowIteratorE21LinearBufferAllocator">cadet::model::IDynamicReactionModel::analyticJacobianAdd (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel19analyticJacobianAddEdjRK14ColumnPositionKjPKddN6linalg22DenseBandedRowIteratorE21LinearBufferAllocator">[1]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel19analyticJacobianAddEdjRK14ColumnPositionKjPKddN6linalg23BandedSparseRowIteratorE21LinearBufferAllocator">[2]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel19analyticJacobianAddEdjRK14ColumnPositionKjPKddN6linalg28BandedEigenSparseRowIteratorE21LinearBufferAllocator">[3]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticJacobianCombinedAddEdjRK14ColumnPositionPKdPKddN6linalg10BandMatrix11RowIteratorEN6linalg10BandMatrix11RowIteratorE21LinearBufferAllocator">cadet::model::IDynamicReactionModel::analyticJacobianCombinedAdd (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticJacobianCombinedAddEdjRK14ColumnPositionPKdPKddN6linalg10BandMatrix11RowIteratorEN6linalg22DenseBandedRowIteratorE21LinearBufferAllocator">[1]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticJacobianCombinedAddEdjRK14ColumnPositionPKdPKddN6linalg22DenseBandedRowIteratorEN6linalg22DenseBandedRowIteratorE21LinearBufferAllocator">[2]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel27analyticJacobianCombinedAddEdjRK14ColumnPositionPKdPKddN6linalg28BandedEigenSparseRowIteratorEN6linalg22DenseBandedRowIteratorE21LinearBufferAllocator">[3]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModel9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdx">cadet::model::IDynamicReactionModel::configure (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModel28configureModelDiscretizationER18IParameterProviderjPKjPKj">cadet::model::IDynamicReactionModel::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel13dependsOnTimeEv">cadet::model::IDynamicReactionModel::dependsOnTime (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel21getAllParameterValuesEv">cadet::model::IDynamicReactionModel::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModel12getParameterERK11ParameterId">cadet::model::IDynamicReactionModel::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel16getStoichiometryEjj">cadet::model::IDynamicReactionModel::getStoichiometry (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel12hasParameterERK11ParameterId">cadet::model::IDynamicReactionModel::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel15isInEquilibriumEj">cadet::model::IDynamicReactionModel::isInEquilibrium (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel4nameEv">cadet::model::IDynamicReactionModel::name (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel12numReactionsEv">cadet::model::IDynamicReactionModel::numReactions (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel20numReactionsCombinedEv">cadet::model::IDynamicReactionModel::numReactionsCombined (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel18numReactionsLiquidEv">cadet::model::IDynamicReactionModel::numReactionsLiquid (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel21requiresConfigurationEv">cadet::model::IDynamicReactionModel::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel17requiresWorkspaceEv">cadet::model::IDynamicReactionModel::requiresWorkspace (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel19residualCombinedAddEdjRK14ColumnPositionPK6activePK6activeP6activeP6actived21LinearBufferAllocator">cadet::model::IDynamicReactionModel::residualCombinedAdd (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel19residualCombinedAddEdjRK14ColumnPositionPKdPKdP6activeP6actived21LinearBufferAllocator">[1]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel19residualCombinedAddEdjRK14ColumnPositionPKdPKdPdPdd21LinearBufferAllocator">[2]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel23residualEquilibriumFluxEdjRK14ColumnPositionKjPK6activeP6activeRj21LinearBufferAllocator">cadet::model::IDynamicReactionModel::residualEquilibriumFlux (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel23residualEquilibriumFluxEdjRK14ColumnPositionKjPKdP6activeRj21LinearBufferAllocator">[1]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel23residualEquilibriumFluxEdjRK14ColumnPositionKjPKdPdRj21LinearBufferAllocator">[2]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel15residualFluxAddEdjRK14ColumnPositionKjPK6activeP6activeRK6active21LinearBufferAllocator">cadet::model::IDynamicReactionModel::residualFluxAdd (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel15residualFluxAddEdjRK14ColumnPositionKjPK6activeP6actived21LinearBufferAllocator">[1]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel15residualFluxAddEdjRK14ColumnPositionKjPKdP6actived21LinearBufferAllocator">[2]</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel15residualFluxAddEdjRK14ColumnPositionKjPKdPdd21LinearBufferAllocator">[3]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModel20setExternalFunctionsEPP17IExternalFunctionj">cadet::model::IDynamicReactionModel::setExternalFunctions (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModel12setParameterERK11ParameterIdb">cadet::model::IDynamicReactionModel::setParameter (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModel12setParameterERK11ParameterIdd">[1]</a>, <a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModel12setParameterERK11ParameterIdi">[2]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel25supportsConservedMoietiesEv">cadet::model::IDynamicReactionModel::supportsConservedMoieties (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel39usesParamProviderInDiscretizationConfigEv">cadet::model::IDynamicReactionModel::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model21IDynamicReactionModel13workspaceSizeEjjPKj">cadet::model::IDynamicReactionModel::workspaceSize (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model21IDynamicReactionModelD0Ev">cadet::model::IDynamicReactionModel::~IDynamicReactionModel (C++ function)</a>
+</li>
+      <li><a href="api/exchange_models.html#_CPPv4N5cadet5model14IExchangeModelE">cadet::model::IExchangeModel (C++ class)</a>
+</li>
+      <li><a href="api/exchange_models.html#_CPPv4N5cadet5model14IExchangeModel9configureER18IParameterProvider9UnitOpIdxRNSt13unordered_mapI11ParameterIdP6activeEE">cadet::model::IExchangeModel::configure (C++ function)</a>
+</li>
+      <li><a href="api/exchange_models.html#_CPPv4N5cadet5model14IExchangeModel28configureModelDiscretizationER18IParameterProviderjjj">cadet::model::IExchangeModel::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/exchange_models.html#_CPPv4NK5cadet5model14IExchangeModel4nameEv">cadet::model::IExchangeModel::name (C++ function)</a>
+</li>
+      <li><a href="api/exchange_models.html#_CPPv4NK5cadet5model14IExchangeModel8residualEPK6activeP6active20WithParamSensitivitybN6linalg23BandedSparseRowIteratorE">cadet::model::IExchangeModel::residual (C++ function)</a>, <a href="api/exchange_models.html#_CPPv4NK5cadet5model14IExchangeModel8residualEPK6activeP6active23WithoutParamSensitivitybN6linalg23BandedSparseRowIteratorE">[1]</a>, <a href="api/exchange_models.html#_CPPv4NK5cadet5model14IExchangeModel8residualEPKdP6active20WithParamSensitivitybN6linalg23BandedSparseRowIteratorE">[2]</a>, <a href="api/exchange_models.html#_CPPv4NK5cadet5model14IExchangeModel8residualEPKdPd23WithoutParamSensitivitybN6linalg23BandedSparseRowIteratorE">[3]</a>
+</li>
+      <li><a href="api/exchange_models.html#_CPPv4N5cadet5model14IExchangeModelD0Ev">cadet::model::IExchangeModel::~IExchangeModel (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependenceE">cadet::model::IParameterParameterDependence (C++ class)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependence9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdx13BoundStateIdxRKNSt6stringE">cadet::model::IParameterParameterDependence::configure (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependence28configureModelDiscretizationER18IParameterProvider">cadet::model::IParameterParameterDependence::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence21getAllParameterValuesEv">cadet::model::IParameterParameterDependence::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependence12getParameterERK11ParameterId">cadet::model::IParameterParameterDependence::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence8getValueERK14ColumnPositioniii">cadet::model::IParameterParameterDependence::getValue (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence8getValueERK14ColumnPositioniiiRK6active">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence8getValueERK14ColumnPositioniiid">[2]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence14getValueActiveERK14ColumnPositioniii">cadet::model::IParameterParameterDependence::getValueActive (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence12hasParameterERK11ParameterId">cadet::model::IParameterParameterDependence::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence4nameEv">cadet::model::IParameterParameterDependence::name (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence21requiresConfigurationEv">cadet::model::IParameterParameterDependence::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependence12setParameterERK11ParameterIdb">cadet::model::IParameterParameterDependence::setParameter (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependence12setParameterERK11ParameterIdd">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependence12setParameterERK11ParameterIdi">[2]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model29IParameterParameterDependence39usesParamProviderInDiscretizationConfigEv">cadet::model::IParameterParameterDependence::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model29IParameterParameterDependenceD0Ev">cadet::model::IParameterParameterDependence::~IParameterParameterDependence (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependenceE">cadet::model::IParameterStateDependence (C++ class)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence19analyticJacobianAddERK14ColumnPositiondPKdidiN6linalg10BandMatrix11RowIteratorE">cadet::model::IParameterStateDependence::analyticJacobianAdd (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence19analyticJacobianAddERK14ColumnPositiondPKdidiN6linalg22DenseBandedRowIteratorE">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence19analyticJacobianAddERK14ColumnPositiondPKdidiiRN6linalg18DoubleSparseMatrixE">[2]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence33analyticJacobianCombinedAddLiquidERK14ColumnPositiondPKdPKdidiN6linalg10BandMatrix11RowIteratorE">cadet::model::IParameterStateDependence::analyticJacobianCombinedAddLiquid (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence33analyticJacobianCombinedAddLiquidERK14ColumnPositiondPKdPKdidiN6linalg22DenseBandedRowIteratorE">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence33analyticJacobianCombinedAddLiquidERK14ColumnPositiondPKdPKdidiiRN6linalg18DoubleSparseMatrixE">[2]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence32analyticJacobianCombinedAddSolidERK14ColumnPositiondPKdPKdidiN6linalg10BandMatrix11RowIteratorE">cadet::model::IParameterStateDependence::analyticJacobianCombinedAddSolid (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence32analyticJacobianCombinedAddSolidERK14ColumnPositiondPKdPKdidiN6linalg22DenseBandedRowIteratorE">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence32analyticJacobianCombinedAddSolidERK14ColumnPositiondPKdPKdidiiRN6linalg18DoubleSparseMatrixE">[2]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence23combinedParameterLiquidERK14ColumnPositionRK6activePK6activePK6activei">cadet::model::IParameterStateDependence::combinedParameterLiquid (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence23combinedParameterLiquidERK14ColumnPositionRK6activePKdPKdi">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence23combinedParameterLiquidERK14ColumnPositiondPK6activePK6activei">[2]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence23combinedParameterLiquidERK14ColumnPositiondPKdPKdi">[3]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence22combinedParameterSolidERK14ColumnPositionRK6activePK6activePK6activei">cadet::model::IParameterStateDependence::combinedParameterSolid (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence22combinedParameterSolidERK14ColumnPositionRK6activePKdPKdi">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence22combinedParameterSolidERK14ColumnPositiondPK6activePK6activei">[2]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence22combinedParameterSolidERK14ColumnPositiondPKdPKdi">[3]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependence9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdxRKNSt6stringE">cadet::model::IParameterStateDependence::configure (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependence28configureModelDiscretizationER18IParameterProviderjPKjPKj">cadet::model::IParameterStateDependence::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence21getAllParameterValuesEv">cadet::model::IParameterStateDependence::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependence12getParameterERK11ParameterId">cadet::model::IParameterStateDependence::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence12hasParameterERK11ParameterId">cadet::model::IParameterStateDependence::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence30jacobianElementsPerRowCombinedEv">cadet::model::IParameterStateDependence::jacobianElementsPerRowCombined (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence28jacobianElementsPerRowLiquidEv">cadet::model::IParameterStateDependence::jacobianElementsPerRowLiquid (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence15liquidParameterERK14ColumnPositionRK6activePK6activei">cadet::model::IParameterStateDependence::liquidParameter (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence15liquidParameterERK14ColumnPositionRK6activePKdi">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence15liquidParameterERK14ColumnPositiondPK6activei">[2]</a>, <a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence15liquidParameterERK14ColumnPositiondPKdi">[3]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence4nameEv">cadet::model::IParameterStateDependence::name (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence21requiresConfigurationEv">cadet::model::IParameterStateDependence::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependence12setParameterERK11ParameterIdb">cadet::model::IParameterStateDependence::setParameter (C++ function)</a>, <a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependence12setParameterERK11ParameterIdd">[1]</a>, <a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependence12setParameterERK11ParameterIdi">[2]</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model25IParameterStateDependence39usesParamProviderInDiscretizationConfigEv">cadet::model::IParameterStateDependence::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model25IParameterStateDependenceD0Ev">cadet::model::IParameterStateDependence::~IParameterStateDependence (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModelE">cadet::model::IParticleModel (C++ class)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel13bindingParDepEv">cadet::model::IParticleModel::bindingParDep (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel28bulkFilmTransferCoefficientsEjPCK6activeKiP6active">cadet::model::IParticleModel::bulkFilmTransferCoefficients (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel20calcFilmDiffJacobianEjKiKiKiKiRK16bulkFilmTransferPCK6activePCK6activeRN5Eigen12SparseMatrixIdN5Eigen8RowMajorEEEb">cadet::model::IParticleModel::calcFilmDiffJacobian (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel24calcParticleDiffJacobianEKiKiKiRN5Eigen12SparseMatrixIdN5Eigen8RowMajorEEE">cadet::model::IParticleModel::calcParticleDiffJacobian (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel9configureE9UnitOpIdxR18IParameterProviderRNSt13unordered_mapI11ParameterIdP6activeEEKiPKjKib">cadet::model::IParticleModel::configure (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel28configureModelDiscretizationER18IParameterProviderRK13IConfigHelperKiKiKiKi">cadet::model::IParticleModel::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel21getAllParameterValuesERNSt13unordered_mapI11ParameterIddEE">cadet::model::IParticleModel::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel10getBindingEv">cadet::model::IParticleModel::getBinding (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel16getFilmDiffusionEKj">cadet::model::IParticleModel::getFilmDiffusion (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel18getParameterDoubleERK11ParameterId">cadet::model::IParticleModel::getParameterDouble (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel19getPoreAccessFactorEv">cadet::model::IParticleModel::getPoreAccessFactor (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel11getPorosityEv">cadet::model::IParticleModel::getPorosity (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel11getReactionEv">cadet::model::IParticleModel::getReaction (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel12hasParameterERK11ParameterId">cadet::model::IParticleModel::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel14IParticleModelEv">cadet::model::IParticleModel::IParticleModel (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel16isParticleLumpedEv">cadet::model::IParticleModel::isParticleLumped (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel22jacobianNNZperParticleEv">cadet::model::IParticleModel::jacobianNNZperParticle (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel34leanConsistentInitialStateValidityEv">cadet::model::IParticleModel::leanConsistentInitialStateValidity (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel43leanConsistentInitialTimeDerivativeValidityEv">cadet::model::IParticleModel::leanConsistentInitialTimeDerivativeValidity (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel22makeCellResidualParamsEPKiPKj">cadet::model::IParticleModel::makeCellResidualParams (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel6nBoundEv">cadet::model::IParticleModel::nBound (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel11nDiscPointsEv">cadet::model::IParticleModel::nDiscPoints (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel36notifyDiscontinuousSectionTransitionEdj">cadet::model::IParticleModel::notifyDiscontinuousSectionTransition (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel14reactionParDepEv">cadet::model::IParticleModel::reactionParDep (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel18relativeCoordinateEKj">cadet::model::IParticleModel::relativeCoordinate (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel8residualEdjPK6activePK6activePKdP6activeP6active23columnPackingParametersRN6linalg28BandedEigenSparseRowIteratorE21LinearBufferAllocator20WithParamSensitivity">cadet::model::IParticleModel::residual (C++ function)</a>, <a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel8residualEdjPK6activePK6activePKdP6activeP6active23columnPackingParametersRN6linalg28BandedEigenSparseRowIteratorE21LinearBufferAllocator23WithoutParamSensitivity">[1]</a>, <a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel8residualEdjPKdPKdPKdP6activeP6active23columnPackingParametersRN6linalg28BandedEigenSparseRowIteratorE21LinearBufferAllocator20WithParamSensitivity">[2]</a>, <a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel8residualEdjPKdPKdPKdPdPd23columnPackingParametersRN6linalg28BandedEigenSparseRowIteratorE21LinearBufferAllocator23WithoutParamSensitivity">[3]</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel16setBulkRowOffsetEi">cadet::model::IParticleModel::setBulkRowOffset (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel12setParameterERK11ParameterIdb">cadet::model::IParticleModel::setParameter (C++ function)</a>, <a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel12setParameterERK11ParameterIdd">[1]</a>, <a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel12setParameterERK11ParameterIdi">[2]</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel16setParJacPatternERNSt6vectorIN5Eigen7TripletIdEEEEKjKjjjRK16bulkFilmTransfer">cadet::model::IParticleModel::setParJacPattern (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel21setSensitiveParameterERNSt13unordered_setIP6activeEERK11ParameterIdjd">cadet::model::IParticleModel::setSensitiveParameter (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel26setSensitiveParameterValueERKNSt13unordered_setIP6activeEERK11ParameterIdd">cadet::model::IParticleModel::setSensitiveParameterValue (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel14strideParBlockEv">cadet::model::IParticleModel::strideParBlock (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel20surfaceToVolumeRatioEv">cadet::model::IParticleModel::surfaceToVolumeRatio (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModel16updateRadialDiscEv">cadet::model::IParticleModel::updateRadialDisc (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model14IParticleModel24writeParticleCoordinatesEPd">cadet::model::IParticleModel::writeParticleCoordinates (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model14IParticleModelD0Ev">cadet::model::IParticleModel::~IParticleModel (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model32ParameterParameterDependenceBaseE">cadet::model::ParameterParameterDependenceBase (C++ class)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model32ParameterParameterDependenceBase11_parametersE">cadet::model::ParameterParameterDependenceBase::_parameters (C++ member)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model32ParameterParameterDependenceBase9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdx13BoundStateIdxRKNSt6stringE">cadet::model::ParameterParameterDependenceBase::configure (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model32ParameterParameterDependenceBase13configureImplER18IParameterProvider9UnitOpIdx15ParticleTypeIdx13BoundStateIdxRKNSt6stringE">cadet::model::ParameterParameterDependenceBase::configureImpl (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model32ParameterParameterDependenceBase28configureModelDiscretizationER18IParameterProvider">cadet::model::ParameterParameterDependenceBase::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model32ParameterParameterDependenceBase21getAllParameterValuesEv">cadet::model::ParameterParameterDependenceBase::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model32ParameterParameterDependenceBase12getParameterERK11ParameterId">cadet::model::ParameterParameterDependenceBase::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model32ParameterParameterDependenceBase12hasParameterERK11ParameterId">cadet::model::ParameterParameterDependenceBase::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model32ParameterParameterDependenceBase21requiresConfigurationEv">cadet::model::ParameterParameterDependenceBase::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model32ParameterParameterDependenceBase12setParameterERK11ParameterIdi">cadet::model::ParameterParameterDependenceBase::setParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model32ParameterParameterDependenceBase39usesParamProviderInDiscretizationConfigEv">cadet::model::ParameterParameterDependenceBase::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBaseE">cadet::model::ParameterStateDependenceBase (C++ class)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase12_boundOffsetE">cadet::model::ParameterStateDependenceBase::_boundOffset (C++ member)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase13_nBoundStatesE">cadet::model::ParameterStateDependenceBase::_nBoundStates (C++ member)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase6_nCompE">cadet::model::ParameterStateDependenceBase::_nComp (C++ member)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase11_parametersE">cadet::model::ParameterStateDependenceBase::_parameters (C++ member)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase9configureER18IParameterProvider9UnitOpIdx15ParticleTypeIdxRKNSt6stringE">cadet::model::ParameterStateDependenceBase::configure (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase13configureImplER18IParameterProvider9UnitOpIdx15ParticleTypeIdxRKNSt6stringE">cadet::model::ParameterStateDependenceBase::configureImpl (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase28configureModelDiscretizationER18IParameterProviderjPKjPKj">cadet::model::ParameterStateDependenceBase::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model28ParameterStateDependenceBase21getAllParameterValuesEv">cadet::model::ParameterStateDependenceBase::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase12getParameterERK11ParameterId">cadet::model::ParameterStateDependenceBase::getParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model28ParameterStateDependenceBase12hasParameterERK11ParameterId">cadet::model::ParameterStateDependenceBase::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model28ParameterStateDependenceBase21requiresConfigurationEv">cadet::model::ParameterStateDependenceBase::requiresConfiguration (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4N5cadet5model28ParameterStateDependenceBase12setParameterERK11ParameterIdi">cadet::model::ParameterStateDependenceBase::setParameter (C++ function)</a>
+</li>
+      <li><a href="api/parameter_dependences.html#_CPPv4NK5cadet5model28ParameterStateDependenceBase39usesParamProviderInDiscretizationConfigEv">cadet::model::ParameterStateDependenceBase::usesParamProviderInDiscretizationConfig (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1DE">cadet::model::parts::IConvectionDispersionOperatorBase1D (C++ class)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D27addTimeDerivativeToJacobianEdRN5Eigen12SparseMatrixIdN5Eigen8RowMajorEEEj">cadet::model::parts::IConvectionDispersionOperatorBase1D::addTimeDerivativeToJacobian (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D28assembleFilmTransferOperatorEPCK6activePCK6activeKjP6activePi">cadet::model::parts::IConvectionDispersionOperatorBase1D::assembleFilmTransferOperator (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D21calcTransportJacobianERK6IModeldjRN5Eigen12SparseMatrixIdN5Eigen8RowMajorEEERN5Eigen8MatrixXdEiPK6active">cadet::model::parts::IConvectionDispersionOperatorBase1D::calcTransportJacobian (C++ function)</a>, <a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D21calcTransportJacobianERK6IModeldjRN5Eigen12SparseMatrixIdN5Eigen8RowMajorEEERN5Eigen8MatrixXdEiPKd">[1]</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D9configureE9UnitOpIdxR18IParameterProviderRNSt13unordered_mapI11ParameterIdP6activeEE">cadet::model::parts::IConvectionDispersionOperatorBase1D::configure (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D28configureModelDiscretizationER18IParameterProviderRK13IConfigHelperjjjj">cadet::model::parts::IConvectionDispersionOperatorBase1D::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D18convDispJacPatternERNSt6vectorIN5Eigen7TripletIdEEEEi">cadet::model::parts::IConvectionDispersionOperatorBase1D::convDispJacPattern (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D23filmTransferStencilSizeEv">cadet::model::parts::IConvectionDispersionOperatorBase1D::filmTransferStencilSize (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D11forwardFlowEv">cadet::model::parts::IConvectionDispersionOperatorBase1D::forwardFlow (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D22hasSmoothnessIndicatorEv">cadet::model::parts::IConvectionDispersionOperatorBase1D::hasSmoothnessIndicator (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D30multiplyWithDerivativeJacobianERK14SimulationTimePKdPd">cadet::model::parts::IConvectionDispersionOperatorBase1D::multiplyWithDerivativeJacobian (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D11nJacEntriesEb">cadet::model::parts::IConvectionDispersionOperatorBase1D::nJacEntries (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D36notifyDiscontinuousSectionTransitionEdjRN5Eigen8MatrixXdE">cadet::model::parts::IConvectionDispersionOperatorBase1D::notifyDiscontinuousSectionTransition (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D18relativeCoordinateEj">cadet::model::parts::IConvectionDispersionOperatorBase1D::relativeCoordinate (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D14requiredADdirsEv">cadet::model::parts::IConvectionDispersionOperatorBase1D::requiredADdirs (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D8residualERK6IModeldjPK6activePKdP6active20WithParamSensitivity">cadet::model::parts::IConvectionDispersionOperatorBase1D::residual (C++ function)</a>, <a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D8residualERK6IModeldjPK6activePKdP6active23WithoutParamSensitivity">[1]</a>, <a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D8residualERK6IModeldjPKdPKdP6active20WithParamSensitivity">[2]</a>, <a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D8residualERK6IModeldjPKdPKdPd23WithoutParamSensitivity">[3]</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D12setFlowRatesERK6activeRK6activeRK6active">cadet::model::parts::IConvectionDispersionOperatorBase1D::setFlowRates (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D12setParameterERK11ParameterIdd">cadet::model::parts::IConvectionDispersionOperatorBase1D::setParameter (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D18setPorosityProfileEPK6activej">cadet::model::parts::IConvectionDispersionOperatorBase1D::setPorosityProfile (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D21setSensitiveParameterERNSt13unordered_setIP6activeEERK11ParameterIdjd">cadet::model::parts::IConvectionDispersionOperatorBase1D::setSensitiveParameter (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1D26setSensitiveParameterValueERKNSt13unordered_setIP6activeEERK11ParameterIdd">cadet::model::parts::IConvectionDispersionOperatorBase1D::setSensitiveParameterValue (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D16writeCoordinatesEPd">cadet::model::parts::IConvectionDispersionOperatorBase1D::writeCoordinates (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model5parts35IConvectionDispersionOperatorBase1D24writeSmoothnessIndicatorEPd">cadet::model::parts::IConvectionDispersionOperatorBase1D::writeSmoothnessIndicator (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model5parts35IConvectionDispersionOperatorBase1DD0Ev">cadet::model::parts::IConvectionDispersionOperatorBase1D::~IConvectionDispersionOperatorBase1D (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBaseE">cadet::model::parts::ParticleDiffusionOperatorBase (C++ class)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBase9configureE9UnitOpIdxR18IParameterProviderRNSt13unordered_mapI11ParameterIdP6activeEEKiPKjKiPKi">cadet::model::parts::ParticleDiffusionOperatorBase::configure (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBase28configureModelDiscretizationER18IParameterProviderRK13IConfigHelperKiKiKiKi">cadet::model::parts::ParticleDiffusionOperatorBase::configureModelDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase30discretizedFilmDiffusionFactorEKjKiRK14ColumnPositionRK6active">cadet::model::parts::ParticleDiffusionOperatorBase::discretizedFilmDiffusionFactor (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase22jacobianNNZperParticleEv">cadet::model::parts::ParticleDiffusionOperatorBase::jacobianNNZperParticle (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4I0ENK5cadet5model5parts29ParticleDiffusionOperatorBase21modifiedFilmDiffusionE6activejjRK14ColumnPositionRK9ParamType">cadet::model::parts::ParticleDiffusionOperatorBase::modifiedFilmDiffusion (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBase6nBoundEv">cadet::model::parts::ParticleDiffusionOperatorBase::nBound (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase11nDiscPointsEv">cadet::model::parts::ParticleDiffusionOperatorBase::nDiscPoints (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBase36notifyDiscontinuousSectionTransitionEdj">cadet::model::parts::ParticleDiffusionOperatorBase::notifyDiscontinuousSectionTransition (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase15offsetBoundCompE14ComponentIndex">cadet::model::parts::ParticleDiffusionOperatorBase::offsetBoundComp (C++ function)</a>, <a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase15offsetBoundCompEv">[1]</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase18relativeCoordinateEKj">cadet::model::parts::ParticleDiffusionOperatorBase::relativeCoordinate (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBase8residualEdjPKdPKdPKdPdRK14ColumnPositionRK6activeRN6linalg28BandedEigenSparseRowIteratorE23WithoutParamSensitivity">cadet::model::parts::ParticleDiffusionOperatorBase::residual (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBase26setParticleJacobianPatternERNSt6vectorIN5Eigen7TripletIdEEEEjjjjRK16bulkFilmTransfer">cadet::model::parts::ParticleDiffusionOperatorBase::setParticleJacobianPattern (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase11strideBoundEv">cadet::model::parts::ParticleDiffusionOperatorBase::strideBound (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4N5cadet5model5parts29ParticleDiffusionOperatorBase16updateRadialDiscEv">cadet::model::parts::ParticleDiffusionOperatorBase::updateRadialDisc (C++ function)</a>
+</li>
+      <li><a href="api/particle_models.html#_CPPv4NK5cadet5model5parts29ParticleDiffusionOperatorBase24writeParticleCoordinatesEPd">cadet::model::parts::ParticleDiffusionOperatorBase::writeParticleCoordinates (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystemE">cadet::model::ReactionSystem (C++ struct)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem16addReactionModelERKNSt6stringEP21IDynamicReactionModel">cadet::model::ReactionSystem::addReactionModel (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem26clearDynamicReactionModelsEv">cadet::model::ReactionSystem::clearDynamicReactionModels (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem9configureENSt6stringEjjR18IParameterProviderbd">cadet::model::ReactionSystem::configure (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem25configureConservedMoitiesERKNSt6stringEjd">cadet::model::ReactionSystem::configureConservedMoities (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem19configureDimensionsERKNSt6stringEj">cadet::model::ReactionSystem::configureDimensions (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem23configureDiscretizationENSt6stringEijPjPjR18IParameterProviderRK13IConfigHelper">cadet::model::ReactionSystem::configureDiscretization (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem6createERNSt6vectorIP14ReactionSystemEE">cadet::model::ReactionSystem::create (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem5emptyEv">cadet::model::ReactionSystem::empty (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem20getDynReactionVectorERKNSt6stringE">cadet::model::ReactionSystem::getDynReactionVector (C++ function)</a>, <a href="api/reaction_models.html#_CPPv4NK5cadet5model14ReactionSystem20getDynReactionVectorERKNSt6stringE">[1]</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model14ReactionSystem23hasEquilibriumReactionsERKNSt6stringE">cadet::model::ReactionSystem::hasEquilibriumReactions (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem12hasReactionsEv">cadet::model::ReactionSystem::hasReactions (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem25isPhaseEquilibriumCapableERKNSt6stringE">cadet::model::ReactionSystem::isPhaseEquilibriumCapable (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystem14ReactionSystemEv">cadet::model::ReactionSystem::ReactionSystem (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model14ReactionSystem25requireEquilibriumSupportERKNSt6stringEjb">cadet::model::ReactionSystem::requireEquilibriumSupport (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4NK5cadet5model14ReactionSystem24setWorkspaceRequirementsENSt6stringEjKjR17LinearMemorySizer">cadet::model::ReactionSystem::setWorkspaceRequirements (C++ function)</a>
+</li>
+      <li><a href="api/reaction_models.html#_CPPv4N5cadet5model14ReactionSystemD0Ev">cadet::model::ReactionSystem::~ReactionSystem (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBaseE">cadet::model::UnitOperationBase (C++ class)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase8_bindingE">cadet::model::UnitOperationBase::_binding (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase9_exchangeE">cadet::model::UnitOperationBase::_exchange (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase16_nonlinearSolverE">cadet::model::UnitOperationBase::_nonlinearSolver (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase11_parametersE">cadet::model::UnitOperationBase::_parameters (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase13_reacParticleE">cadet::model::UnitOperationBase::_reacParticle (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase11_sensParamsE">cadet::model::UnitOperationBase::_sensParams (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase14_singleBindingE">cadet::model::UnitOperationBase::_singleBinding (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase18_singleDynReactionE">cadet::model::UnitOperationBase::_singleDynReaction (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase10_unitOpIdxE">cadet::model::UnitOperationBase::_unitOpIdx (C++ member)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase15clearSensParamsEv">cadet::model::UnitOperationBase::clearSensParams (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model17UnitOperationBase21getAllParameterValuesEv">cadet::model::UnitOperationBase::getAllParameterValues (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model17UnitOperationBase18getParameterDoubleERK11ParameterId">cadet::model::UnitOperationBase::getParameterDouble (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model17UnitOperationBase12hasParameterERK11ParameterId">cadet::model::UnitOperationBase::hasParameter (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model17UnitOperationBase13numSensParamsEv">cadet::model::UnitOperationBase::numSensParams (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase22residualSensFwdCombineERK14SimulationTimeRK20ConstSimulationStateRKNSt6vectorIPKdEERKNSt6vectorIPKdEERKNSt6vectorIPdEEPK6activePCdPCdPCd">cadet::model::UnitOperationBase::residualSensFwdCombine (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase12setParameterERK11ParameterIdi">cadet::model::UnitOperationBase::setParameter (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase21setSensitiveParameterERK11ParameterIdjd">cadet::model::UnitOperationBase::setSensitiveParameter (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4N5cadet5model17UnitOperationBase26setSensitiveParameterValueERK11ParameterIdd">cadet::model::UnitOperationBase::setSensitiveParameterValue (C++ function)</a>
+</li>
+      <li><a href="api/unit_operations.html#_CPPv4NK5cadet5model17UnitOperationBase15unitOperationIdEv">cadet::model::UnitOperationBase::unitOperationId (C++ function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtAPIv1_1_0a2">cdtAPIv1_1_0a2 (C struct)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtGetAPIv1_1_0a2">cdtGetAPIv1_1_0a2 (C function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtGetLatestCAPIVersion">cdtGetLatestCAPIVersion (C function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtGetLibraryBuildType">cdtGetLibraryBuildType (C function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtGetLibraryCommitHash">cdtGetLibraryCommitHash (C function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtGetLibraryVersion">cdtGetLibraryVersion (C function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtGetLogLevel">cdtGetLogLevel (C function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtParameterProvider">cdtParameterProvider (C struct)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtParameterProvider.userData">cdtParameterProvider.userData (C var)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtSetLogLevel">cdtSetLogLevel (C function)</a>
+</li>
+      <li><a href="api/c_api.html#c.cdtSetLogReceiver">cdtSetLogReceiver (C function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 
 
                 </article>

@@ -329,6 +329,17 @@
 <li class="toctree-l2"><a class="reference internal" href="developer_guide/release_strategy.html">Code development and release strategy</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api_reference.html">API reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/c_api.html">C-API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/unit_operations.html">Unit operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/particle_models.html">Particle models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/binding_models.html">Binding models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/reaction_models.html">Reaction models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/exchange_models.html">Exchange models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/parameter_dependences.html">Parameter dependences</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference external" href="https://cadet.github.io/CADET-Match/master/index.html">CADET-Match</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="publications.html">Publications</a></li>
@@ -662,11 +673,12 @@
 
   <section id="cadet-documentation">
 <h1>CADET Documentation<a class="headerlink" href="#cadet-documentation" title="Link to this heading">#</a></h1>
-<p>To build the documentation locally, in the <code class="docutils literal notranslate"><span class="pre">doc</span></code> folder, install sphinx and other dependencies by running</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">r</span> <span class="n">requirements</span><span class="o">.</span><span class="n">txt</span>
-
+<p>To build the documentation locally, in the <code class="docutils literal notranslate"><span class="pre">doc</span></code> folder, create the environment with Sphinx, Doxygen and the other dependencies and activate it:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">conda</span> <span class="n">env</span> <span class="n">create</span> <span class="o">-</span><span class="n">f</span> <span class="n">environment</span><span class="o">.</span><span class="n">yml</span>
+<span class="n">conda</span> <span class="n">activate</span> <span class="n">cadet</span><span class="o">-</span><span class="n">docs</span>
 </pre></div>
 </div>
+<p>The Sphinx build runs Doxygen itself for the C++ API reference and fails if it is not installed.</p>
 <p>Then, in the <code class="docutils literal notranslate"><span class="pre">doc</span></code> folder, run:</p>
 <p><code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">-b</span> <span class="pre">html</span> <span class="pre">.</span> <span class="pre">build</span></code></p>
 <p>The output is in the <code class="docutils literal notranslate"><span class="pre">build</span></code> directory and can be opened with any browser.</p>

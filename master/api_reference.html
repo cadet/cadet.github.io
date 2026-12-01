@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>&lt;no title&gt; &#8212; CADET</title>
+    <title>API reference &#8212; CADET</title>
   
   
   
@@ -43,12 +43,14 @@
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'requirements';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api_reference';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://cadet.github.io/v5.1.X/requirements.html" />
+    <link rel="canonical" href="https://cadet.github.io/v5.1.X/api_reference.html" />
     <link rel="icon" href="_static/cadet_icon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Simulation" href="api/simulation.html" />
+    <link rel="prev" title="Code development and release strategy" href="developer_guide/release_strategy.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -106,8 +108,6 @@
       
       
       
-        
-      
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
@@ -161,7 +161,7 @@
 </form></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <ul class="nav bd-sidenav">
+        <ul class="current nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="getting_started/index.html">Getting started</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="getting_started/installation_core.html">CADET-Core Installation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="getting_started/build_linux.html">Build for Linux</a></li>
@@ -329,6 +329,17 @@
 <li class="toctree-l2"><a class="reference internal" href="developer_guide/release_strategy.html">Code development and release strategy</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">API reference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/simulation.html">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/c_api.html">C-API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/unit_operations.html">Unit operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/particle_models.html">Particle models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/binding_models.html">Binding models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/reaction_models.html">Reaction models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/exchange_models.html">Exchange models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/parameter_dependences.html">Parameter dependences</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference external" href="https://cadet.github.io/CADET-Match/master/index.html">CADET-Match</a></li>
 <li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
 <li class="toctree-l1"><a class="reference internal" href="publications.html">Publications</a></li>
@@ -344,23 +355,23 @@
   <ul class="nav bd-sidenav">
     <li class="toctree-l1"><a class="reference" href="../v4.3.0/index.html">v4.3.0</a></li>
     <li class="toctree-l1"><a class="reference" href="../v4.4.0/index.html">v4.4.0</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.0.0/requirements.html">v5.0.0</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.0.1/requirements.html">v5.0.1</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.0.2/requirements.html">v5.0.2</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.0.3/requirements.html">v5.0.3</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.0.4/requirements.html">v5.0.4</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.1.0/requirements.html">v5.1.0</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.1.1/requirements.html">v5.1.1</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.1.2/requirements.html">v5.1.2</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v6.0.0a1/requirements.html">v6.0.0a1</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v6.0.0a3/requirements.html">v6.0.0a3</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v6.0.0a4/requirements.html">v6.0.0a4</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v6.0.0a5/requirements.html">v6.0.0a5</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.0.0/index.html">v5.0.0</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.0.1/index.html">v5.0.1</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.0.2/index.html">v5.0.2</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.0.3/index.html">v5.0.3</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.0.4/index.html">v5.0.4</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.1.0/index.html">v5.1.0</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.1.1/index.html">v5.1.1</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.1.2/index.html">v5.1.2</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v6.0.0a1/index.html">v6.0.0a1</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v6.0.0a3/index.html">v6.0.0a3</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v6.0.0a4/index.html">v6.0.0a4</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v6.0.0a5/index.html">v6.0.0a5</a></li>
   </ul>
   <p class="caption" role="heading"><span class="caption-text">Branches</span></p>
   <ul class="nav bd-sidenav">
-    <li class="toctree-l1"><a class="reference" href="requirements.html">master</a></li>
-    <li class="toctree-l1"><a class="reference" href="../v5.1.X/requirements.html">v5.1.X</a></li>
+    <li class="toctree-l1"><a class="reference" href="api_reference.html">master</a></li>
+    <li class="toctree-l1"><a class="reference" href="../v5.1.X/index.html">v5.1.X</a></li>
   </ul>
 </nav>
 </div>
@@ -436,7 +447,7 @@
       
       
       
-      <li><a href="https://github.com/cadet/CADET-Core/issues/new?title=Issue%20on%20page%20%2Frequirements.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/cadet/CADET-Core/issues/new?title=Issue%20on%20page%20%2Fapi_reference.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -466,7 +477,7 @@
       
       
       
-      <li><a href="_sources/requirements.txt" target="_blank"
+      <li><a href="_sources/api_reference.md" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -476,7 +487,7 @@
 <span class="btn__icon-container">
   <i class="fas fa-file"></i>
   </span>
-<span class="btn__text-container">.txt</span>
+<span class="btn__text-container">.md</span>
 </a>
 </li>
       
@@ -536,9 +547,7 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
-</button>
+
 </div></div>
       
     </div>
@@ -549,19 +558,11 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1><no title></h1>
+    <h1>API reference</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="simple pst-show_toc_level nav section-nav flex-column">
-</ul>
-
-            </nav>
         </div>
     </div>
 </div>
@@ -662,7 +663,7 @@
 <p><strong>
   You're reading the documentation for a development version.
   
-    For the latest stable documentation, please have a look at <a href="../v5.1.X/requirements.html">v5.1.X</a>.
+    For the latest stable documentation, please have a look at <a href="../v5.1.X/index.html">v5.1.X</a>.
   
   
 </strong></p>
@@ -670,12 +671,33 @@
 
 
 
-  <p>sphinx&lt;9
-sphinx-sitemap
-sphinxcontrib-bibtex
-sphinx_multiversion
-myst-parser&gt;=5
-sphinx-book-theme</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="api-reference">
+<h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h1>
+<p>The reference is generated from the documentation comments in the C++ source code.
+Each page introduces one part of CADET-Core and documents the interfaces through which it is used or extended.</p>
+<p>A simulation is assembled as a hierarchy of models.
+The model system connects unit operations; a unit operation transports its bulk liquid and can host particles; a particle transports its pore liquid and hosts binding:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="api/simulation.html"><span class="doc">Simulation</span></a>: simulator and model system</p>
+<ul>
+<li><p><a class="reference internal" href="api/unit_operations.html"><span class="doc">Unit operations</span></a>: bulk transport operators</p>
+<ul>
+<li><p><a class="reference internal" href="api/particle_models.html"><span class="doc">Particle models</span></a>: particle diffusion operators</p>
+<ul>
+<li><p><a class="reference internal" href="api/binding_models.html"><span class="doc">Binding models</span></a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><a class="reference internal" href="api/reaction_models.html"><span class="doc">Reaction models</span></a> attach to unit operations (bulk liquid) and to particles (pore liquid, solid, and across both).
+<a class="reference internal" href="api/exchange_models.html"><span class="doc">Exchange models</span></a> couple the channels of the multichannel transport model, and <a class="reference internal" href="api/parameter_dependences.html"><span class="doc">Parameter dependences</span></a> let a model parameter depend on states or on other parameters.
+<a class="reference internal" href="api/c_api.html"><span class="doc">C-API</span></a> gives programs in other languages access to the simulator.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
 
 
 
@@ -689,29 +711,30 @@ sphinx-book-theme</p>
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="developer_guide/release_strategy.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Code development and release strategy</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="api/simulation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Simulation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
             </div>
             
             
-              
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
-                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item"><div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="simple pst-show_toc_level nav section-nav flex-column">
-</ul>
-
-  </nav></div>
-
-</div></div>
               
             
           </div>

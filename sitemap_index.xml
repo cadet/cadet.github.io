@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-	  <loc>https://cadet.github.io/master/sitemap.xml</loc>
+	  <loc>https://cadet.github.io/core/master/sitemap.xml</loc>
   </sitemap>
   <sitemap>
 	  <loc>https://cadet.github.io/CADET-Match/master/sitemap.xml</loc>

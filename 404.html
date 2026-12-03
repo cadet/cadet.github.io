@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Page not found</title>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <script>
+      // The CADET-Core documentation moved from the site root to /core/.
+      // Send old links such as /master/... or /v5.1.X/... to their new location.
+      (function () {
+        var path = window.location.pathname;
+        var kept = ["/core/", "/CADET-Match/", "/old_documentation/"];
+        for (var i = 0; i < kept.length; i++) {
+          if (path.indexOf(kept[i]) === 0) {
+            return;
+          }
+        }
+        window.location.replace("/core" + path + window.location.search + window.location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <h1>Page not found</h1>
+    <p>The page you are looking for does not exist. Go to the <a href="/core/">CADET documentation</a>.</p>
+  </body>
+</html>

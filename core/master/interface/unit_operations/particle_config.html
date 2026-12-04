@@ -693,7 +693,7 @@
 <section id="group-input-model-unit-xxx-particle-type-xxx">
 <h2>Group /input/model/unit_XXX/particle_type_XXX<a class="headerlink" href="#group-input-model-unit-xxx-particle-type-xxx" title="Link to this heading">#</a></h2>
 <dl class="simple myst">
-<dt><code class="docutils literal notranslate"><span class="pre">PAR_POROSITY</span></code></dt><dd><p>Particle porosity of all particle types or for each particle type</p>
+<dt><code class="docutils literal notranslate"><span class="pre">PAR_POROSITY</span></code></dt><dd><p>Particle porosity of this particle type.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> double</p></td>
@@ -704,7 +704,7 @@
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">PAR_RADIUS</span></code></dt><dd><p>Particle radius of all particle types or for each particle type</p>
+<dt><code class="docutils literal notranslate"><span class="pre">PAR_RADIUS</span></code></dt><dd><p>Particle radius of this particle type.</p>
 <p><strong>Unit:</strong> <span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
@@ -716,7 +716,7 @@
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">PAR_CORERADIUS</span></code></dt><dd><p>Particle core radius of all particle types or for each particle type (optional, defaults to <span class="math notranslate nohighlight">\(\mathrm{0}\)</span>)
+<dt><code class="docutils literal notranslate"><span class="pre">PAR_CORERADIUS</span></code></dt><dd><p>Particle core radius of this particle type (optional, defaults to <span class="math notranslate nohighlight">\(0\)</span>).
 Is only applied when <span class="math notranslate nohighlight">\(\texttt{HAS_PORE_DIFFUSION} == 1\)</span>.</p>
 <p><strong>Unit:</strong> <span class="math notranslate nohighlight">\(\mathrm{m}\)</span></p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -729,8 +729,7 @@ Is only applied when <span class="math notranslate nohighlight">\(\texttt{HAS_PO
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">PORE_ACCESSIBILITY</span></code></dt><dd><p>Pore accessibility factor of each component in this particle type (optional, defaults to <span class="math notranslate nohighlight">\(1\)</span>).
-The same values apply in every section.
+<dt><code class="docutils literal notranslate"><span class="pre">PORE_ACCESSIBILITY</span></code></dt><dd><p>Section-independent pore accessibility factor for each component of this particle type (optional, defaults to <span class="math notranslate nohighlight">\(1\)</span>).
 Note: When combined with a binding model, components that compete for the same bound states must use the same value, see <a class="reference internal" href="../../modelling/unit_operations/general_rate_model.html#muopgrmsizeexclusion"><span class="std std-ref">Size exclusion chromatography</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
@@ -765,7 +764,8 @@ Note: When combined with a binding model, components that compete for the same b
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">FILM_DIFFUSION_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{FILM_DIFFUSION}\)</span>. Determines whether <span class="math notranslate nohighlight">\(\texttt{FILM_DIFFUSION}\)</span> is treated as component-, type-, and/or section-independent. This field is optional. When left out, multiplexing behavior is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{FILM_DIFFUSION}\)</span>. Valid modes are:</p>
+<dt><code class="docutils literal notranslate"><span class="pre">FILM_DIFFUSION_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{FILM_DIFFUSION}\)</span> for section dependence within this particle type.
+This field is optional. When omitted, the mode is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{FILM_DIFFUSION}\)</span>.</p>
 <ol class="arabic simple" start="0">
 <li><p>Component-dependent, section-independent; length of <span class="math notranslate nohighlight">\(\texttt{FILM_DIFFUSION}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NCOMP}\)</span></p></li>
 <li><p>Component-dependent, section-dependent; length of <span class="math notranslate nohighlight">\(\texttt{FILM_DIFFUSION}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NCOMP} \cdot \texttt{NSEC}\)</span>; ordering is section-major</p></li>
@@ -805,7 +805,8 @@ effect on the model and is conventionally given as <span class="math notranslate
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">PORE_DIFFUSION_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{PORE_DIFFUSION}\)</span>. Determines whether <span class="math notranslate nohighlight">\(\texttt{PORE_DIFFUSION}\)</span> is treated as component-, type-, and/or section-independent. This field is optional. When left out, multiplexing behavior is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{PORE_DIFFUSION}\)</span>. Valid modes are:</p>
+<dt><code class="docutils literal notranslate"><span class="pre">PORE_DIFFUSION_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{PORE_DIFFUSION}\)</span> for section dependence within this particle type.
+This field is optional. When omitted, the mode is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{PORE_DIFFUSION}\)</span>.</p>
 <ol class="arabic simple" start="0">
 <li><p>Component-dependent, section-independent; length of <span class="math notranslate nohighlight">\(\texttt{PORE_DIFFUSION}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NCOMP}\)</span></p></li>
 <li><p>Component-dependent, section-dependent; length of <span class="math notranslate nohighlight">\(\texttt{PORE_DIFFUSION}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NCOMP} \cdot \texttt{NSEC}\)</span>; ordering is section-major</p></li>
@@ -844,7 +845,8 @@ Optional, defaults to all 0 <span class="math notranslate nohighlight">\(\mathrm
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">SURFACE_DIFFUSION_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{SURFACE_DIFFUSION}\)</span>. Determines whether <span class="math notranslate nohighlight">\(\texttt{SURFACE_DIFFUSION}\)</span> is treated as component-, type-, and/or section-independent. This field is optional. When left out, multiplexing behavior is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{SURFACE_DIFFUSION}\)</span>. Valid modes are:</p>
+<dt><code class="docutils literal notranslate"><span class="pre">SURFACE_DIFFUSION_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{SURFACE_DIFFUSION}\)</span> for section dependence within this particle type.
+This field is optional. When omitted, the mode is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{SURFACE_DIFFUSION}\)</span>.</p>
 <ol class="arabic simple" start="0">
 <li><p>Component-dependent, section-independent; length of <span class="math notranslate nohighlight">\(\texttt{SURFACE_DIFFUSION}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NBOUND}\)</span></p></li>
 <li><p>Component-dependent, section-dependent; length of <span class="math notranslate nohighlight">\(\texttt{SURFACE_DIFFUSION}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NBOUND} \cdot \texttt{NSEC}\)</span>; ordering is section-major</p></li>
@@ -924,10 +926,12 @@ If <span class="math notranslate nohighlight">\(\texttt{BINDING_PARTYPE_DEPENDEN
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">PARAMNAME_PARTYPE_DEPENDENT</span></code></dt><dd><p>Only required for parameter sensitivities of the respective parameter, defaults to 1.
-Specifies whether or not a parameter (parameter name substitutes the <code class="docutils literal notranslate"><span class="pre">PARAMNAME</span></code> prefix of field name) is the same across particle types or ‘dependent’ on the particle type.
-In the first case, the parameter sensitivity should be computed jointly across particle types, by specifying this field as 0.
-Can be specified for any of the above parameters except <code class="docutils literal notranslate"><span class="pre">NCOMP</span></code> and <code class="docutils literal notranslate"><span class="pre">NBOUND</span></code>.
+<dt><code class="docutils literal notranslate"><span class="pre">PARAMNAME_PARTYPE_DEPENDENT</span></code></dt><dd><p>Particle type dependence for parameter sensitivities (optional, defaults to <span class="math notranslate nohighlight">\(1\)</span>).
+The prefix <code class="docutils literal notranslate"><span class="pre">PARAMNAME</span></code> is replaced by the parameter name, such as <code class="docutils literal notranslate"><span class="pre">PORE_ACCESSIBILITY</span></code>, <code class="docutils literal notranslate"><span class="pre">FILM_DIFFUSION</span></code>, <code class="docutils literal notranslate"><span class="pre">PORE_DIFFUSION</span></code>, or <code class="docutils literal notranslate"><span class="pre">SURFACE_DIFFUSION</span></code>.
+A value of <span class="math notranslate nohighlight">\(1\)</span> specifies sensitivity to the parameter of an individual particle type.
+A value of <span class="math notranslate nohighlight">\(0\)</span> in each particle type group specifies a joint sensitivity across particle types.
+The parameter is specified with the same value in each group for a joint sensitivity.
+CADET does not check that the values match across groups.
 For more information on parameter sensitivities, see <a class="reference internal" href="../sensitivities.html#sensitivity"><span class="std std-ref">Parameter Sensitivities</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>

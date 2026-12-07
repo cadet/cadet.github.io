@@ -923,6 +923,19 @@ The ordering of the state vector is defined in <a class="reference internal" hre
 </table>
 </div>
 </dd>
+<dt><code class="docutils literal notranslate"><span class="pre">LINEAR_SOLVER</span></code></dt><dd><p>Specifies the linear solver used to factorize the semidiscretized system.
+Optional, defaults to <code class="docutils literal notranslate"><span class="pre">Band</span></code> where the Jacobian is a band matrix and a block elimination strategy is applied to the particle coupling.
+Any other value selects a global sparse solver from the Eigen library instead; for those we recommend <code class="docutils literal notranslate"><span class="pre">SparseLU</span></code> and refer to the <a class="reference external" href="https://eigen.tuxfamily.org/">Eigen documentation</a> for more details.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{\texttt{Band}, \texttt{SparseLU}, \texttt{SparseQR}, ..., \texttt{BiCGSTAB}\}\)</span></p></td>
+<td><p><strong>Length:</strong> 1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
 </dl>
 </section>
 <section id="spatial-discretization-numerical-methods">
@@ -984,17 +997,6 @@ While both methods approximate the same solution to the same underlying model, t
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> int</p></td>
 <td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{\texttt{LEGENDRE_GAUSS_LOBATTO}, \texttt{CHEBYSHEV_GAUSS_LOBATTO}\}\)</span></p></td>
-<td><p><strong>Length:</strong> 1</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">LINEAR_SOLVER</span></code></dt><dd><p>Specifies the linear solver variant used to factorize the semidiscretized system. Optional, defaults to <code class="docutils literal notranslate"><span class="pre">SparseLU</span></code>. For more information on these solvers, we refer to the <a class="reference external" href="https://eigen.tuxfamily.org/">Eigen documentation</a></p>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{\texttt{SparseLU}, \texttt{SparseQR}, ..., \texttt{BiCGSTAB}\}\)</span></p></td>
 <td><p><strong>Length:</strong> 1</p></td>
 </tr>
 </tbody>

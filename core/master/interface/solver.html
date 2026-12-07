@@ -692,7 +692,9 @@
 <dl class="simple myst">
 <dt><code class="docutils literal notranslate"><span class="pre">NTHREADS</span></code></dt><dd><p>Number of used threads (optional, defaults to <span class="math notranslate nohighlight">\(0\)</span>).
 A value of <span class="math notranslate nohighlight">\(0\)</span> lets the runtime choose the number of threads.
-In a non-parallelized build, only the value <span class="math notranslate nohighlight">\(1\)</span> is accepted.</p>
+In a non-parallelized build, only the value <span class="math notranslate nohighlight">\(1\)</span> is accepted.
+Gaussian process regression and neural network binding, including their <code class="docutils literal notranslate"><span class="pre">EXT_</span></code> variants, reject <code class="docutils literal notranslate"><span class="pre">NTHREADS</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> during model initialization.
+Full simulation runs use one thread for these models when thread selection is automatic.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> int</p></td>

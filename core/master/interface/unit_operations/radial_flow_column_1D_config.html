@@ -1038,7 +1038,7 @@ While both methods approximate the same solution to the same underlying model, t
 </dd>
 </dl>
 <p>The following FV discretization parameters configure the GMRES solver of the unit operation’s own
-arrow-head Schur complement. They are required if particles with film diffusion are present <strong>and</strong>
+arrow-head Schur complement. They are required if particles are present <strong>and</strong>
 <code class="docutils literal notranslate"><span class="pre">FV_ARROW_HEAD_OPTIMIZATION</span></code> <span class="math notranslate nohighlight">\(= 1\)</span>, which is the default for an FV bulk with FV particles.
 With <code class="docutils literal notranslate"><span class="pre">FV_ARROW_HEAD_OPTIMIZATION</span></code> <span class="math notranslate nohighlight">\(= 0\)</span> the unit is solved by a global sparse solver that
 does not read them. They are independent of the identically named fields in

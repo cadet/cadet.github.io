@@ -902,7 +902,7 @@ Is only applied when <span class="math notranslate nohighlight">\(\texttt{HAS_PO
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">INIT_CP</span></code></dt><dd><p>Initial concentrations for each component in the bead liquid phase (optional, <span class="math notranslate nohighlight">\(\texttt{INIT_C}\)</span> is used if left out).
 The length of this field is <span class="math notranslate nohighlight">\(\texttt{NCOMP}\)</span>.
-Only in case of a 2D bulk model, the field length <em>can</em> also be <span class="math notranslate nohighlight">\(\texttt{NCOMP} \cdot \texttt{NRAD}\)</span> to specify radial dependence, in which case the ordering is radial position major.
+Only in case of a 2D bulk model, the field length <em>can</em> also be <span class="math notranslate nohighlight">\(\texttt{NCOMP} \cdot \texttt{RADIAL_NCOL}\)</span> to specify radial dependence, in which case the ordering is radial position major.
 If <span class="math notranslate nohighlight">\(\texttt{BINDING_PARTYPE_DEPENDENT}\)</span> is <span class="math notranslate nohighlight">\(0\)</span>, the values across different particle types (if multiple particle types are being used) must be the same.</p>
 <p><strong>Unit:</strong> <span class="math notranslate nohighlight">\(\mathrm{mol}\,\mathrm{m}_{\mathrm{MP}}^{-3}\)</span></p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -917,7 +917,7 @@ If <span class="math notranslate nohighlight">\(\texttt{BINDING_PARTYPE_DEPENDEN
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">INIT_CS</span></code></dt><dd><p>Initial concentrations for each bound state of each component in the bead solid phase.
 The length of this field is <span class="math notranslate nohighlight">\(\texttt{NBOUND}\)</span>.
-Only in case of a 2D bulk model, the field length <em>can</em> also be <span class="math notranslate nohighlight">\(\texttt{NBOUND} \cdot \texttt{NRAD}\)</span> to specify radial dependence, in which case the ordering is radial position major.
+Only in case of a 2D bulk model, the field length <em>can</em> also be <span class="math notranslate nohighlight">\(\texttt{NBOUND} \cdot \texttt{RADIAL_NCOL}\)</span> to specify radial dependence, in which case the ordering is radial position major.
 If <span class="math notranslate nohighlight">\(\texttt{BINDING_PARTYPE_DEPENDENT}\)</span> is <span class="math notranslate nohighlight">\(0\)</span>, the values across different particle types (if multiple particle types are being used) must be the same.</p>
 <p><strong>Unit:</strong> <span class="math notranslate nohighlight">\(\mathrm{mol}\,\mathrm{m}_{\mathrm{SP}}^{-3}\)</span></p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -989,7 +989,7 @@ For more information on parameter sensitivities, see <a class="reference interna
 <section id="group-input-model-unit-xxx-particle-type-xxx-discretization">
 <h2>Group /input/model/unit_XXX/particle_type_XXX/discretization<a class="headerlink" href="#group-input-model-unit-xxx-particle-type-xxx-discretization" title="Link to this heading">#</a></h2>
 <dl class="simple myst">
-<dt><code class="docutils literal notranslate"><span class="pre">PAR_DISC_TYPE</span></code></dt><dd><p>Specifies the discretization scheme inside the particles for all or each particle type. Optional, defaults to <span class="math notranslate nohighlight">\(\texttt{EQUIDISTANT}\)</span>.
+<dt><code class="docutils literal notranslate"><span class="pre">DISC_TYPE</span></code></dt><dd><p>Grid the particle is discretized on, stated the way every discretized direction states it, see <a class="reference internal" href="../flux_reconstruction.html#flux-reconstruction-methods"><span class="std std-ref">Flux reconstruction methods</span></a>. Optional, defaults to <span class="math notranslate nohighlight">\(\texttt{EQUIDISTANT}\)</span>.
 Any other value is rejected with an error.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
@@ -1001,10 +1001,10 @@ Any other value is rejected with an error.</p>
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">PAR_DISC_VECTOR</span></code></dt><dd><p>Node coordinates for the DG element (or FV cell) boundaries (ignored if <span class="math notranslate nohighlight">\(\texttt{PAR_DISC_TYPE} \neq \texttt{USER_DEFINED}\)</span>).
-The coordinates are relative and have to include the endpoints <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(1\)</span>.
+<dt><code class="docutils literal notranslate"><span class="pre">GRID_FACES</span></code></dt><dd><p>Node coordinates for the DG element (or FV cell) boundaries, required when <span class="math notranslate nohighlight">\(\texttt{DISC_TYPE} = \texttt{USER_DEFINED}\)</span>.
+They are given in the normalized interval <span class="math notranslate nohighlight">\([0, 1]\)</span> and have to include the endpoints <span class="math notranslate nohighlight">\(0\)</span> and <span class="math notranslate nohighlight">\(1\)</span>, in ascending order.
 They are later linearly mapped to the true radial range <span class="math notranslate nohighlight">\([r_{c,j}, r_{p,j}]\)</span>.
-The coordinates for each particle type are appended to one long vector in particle type major ordering.</p>
+Each particle type states the grid of its own group.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> double</p></td>

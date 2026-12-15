@@ -56,7 +56,7 @@ $$ (BCRadial2DOuter)
 While the inner condition Eq.{eq}`BCRadial2DInner` represents symmetry at the column center, the outer condition Eq. {eq}`BCRadial2DOuter` is a no-flux condition.
 
 Using the inlet boundary condition Eq. {eq}`BCInlet2D`, each radial zone is equipped with its own inlet and outlet port.
-That is, this unit operation has as many inlet and outlet ports as it has radial zones (parameter `NRAD` in the `discretization` group).
+That is, this unit operation has as many inlet and outlet ports as it has radial zones (parameter `RADIAL_NCOL` in the `discretization` group).
 This allows each radial zone to have its own inlet profile, which enables modeling of flow distribution in the frits by sending the feed through varying hold-up volumes before injecting it into a radial zone.
 
 (muopgrmflow2d)=
@@ -72,12 +72,13 @@ $$
 
 where $F_{\text{in},k}$ denotes the volumetric flow rate into zone $k$.
 
-The direction of flow inside the radial zone of the unit operation is governed by the sign of the interstitial velocity $u_k$.
-A positive sign results in (standard) forward flow, whereas a negative sign reverses the flow direction.
+The direction of flow inside the radial zone of the unit operation is stated by $\texttt{FLOW_DIRECTION}$, one value per radial zone and section.
+A value of $1$ results in (standard) forward flow, whereas $-1$ reverses the flow direction.
 Note that in case of reversed flow, the chromatogram is returned at the unit operation’s *inlet* port, which may not be returned from simulation by default.
+Reversed flow requires $\texttt{SPATIAL_METHOD} = \texttt{FV}$: the inlet boundary condition of the DG operator sits at $x = 0$ whichever way the flow runs, so $-1$ is refused there.
 
 Note that, contrary to the standard general rate model as presented in Section {ref}`general-rate-model-model`, the interstitial flow rate is always given by the volumetric flow rate.
-The velocity parameter only determines the flow direction.
+The velocity is not an input of this model.
 
 This model follows the unified and composable modeling framework presented in {cite}`Breuer2026`.
 

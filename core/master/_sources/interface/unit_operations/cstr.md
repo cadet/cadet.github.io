@@ -1,7 +1,7 @@
 (cstr-config)=
 # Continuous stirred tank reactor model
 
-## Group /input/model/unit_XXX - UNIT_TYPE = CSTR
+## Group /input/model/unit_XXX - UNIT_TYPE = STIRRED_TANK
 
 For information on model equations, refer to {ref}`cstr-model`.
 
@@ -12,7 +12,7 @@ For information on model equations, refer to {ref}`cstr-model`.
   ```{list-table}
 
   * - **Type:** string
-    - **Range:** $\texttt{CSTR}$
+    - **Range:** $\texttt{STIRRED_TANK}$
     - **Length:** 1
   ```
 
@@ -92,7 +92,8 @@ Without particles, $\texttt{NPARTYPE} = 0$, the field is $\texttt{COL_POROSITY}$
 
 `LIQUID_VOLUME`
 
-: Prescribed volume of the bulk liquid. Requires the flow rates to cancel in every section, that is $F_{\text{in}} = F_{\text{out}} + F_{\text{filter}}$.
+: Prescribed volume of the bulk liquid. Requires the flow rates to cancel at every time of every section, that is $F_{\text{in}}(t) = F_{\text{out}}(t) + F_{\text{filter}}$.
+  Flow rates that vary within a section, see $\texttt{CONNECTIONS_INCLUDE_DYNAMIC_FLOW}$, therefore have to cancel in each of their coefficients; the filter flow rate is constant within a section and enters the constant one.
 
   **Unit:** $\mathrm{m}^{3}$
 
@@ -104,7 +105,7 @@ Without particles, $\texttt{NPARTYPE} = 0$, the field is $\texttt{COL_POROSITY}$
   ```
 
 `COL_POROSITY` / `TOTAL_POROSITY`
-: Ratio of the bulk liquid volume to the total volume, $\varepsilon = V^{\ell} / (V^{\ell} + V^{p})$, where $V^{p}$ is the total volume of the particles including their pore liquid. Which of the two names applies is described above. Only used together with $\texttt{LIQUID_VOLUME}$ and fixes the particle volume to $V^{p} = V^{\ell} (1 - \varepsilon) / \varepsilon$. Required if $\texttt{NPARTYPE} \geq 1$, otherwise optional and defaulting to 1.
+: Ratio of the bulk liquid volume to the total volume, $\varepsilon = V^{\ell} / (V^{\ell} + V^{p})$, where $V^{p}$ is the total volume of the particles including their pore liquid. Which of the two names applies is described above. Only used together with $\texttt{LIQUID_VOLUME}$ and fixes the particle volume to $V^{p} = V^{\ell} (1 - \varepsilon) / \varepsilon$. Required if $\texttt{NPARTYPE} \geq 1$. A vessel without particles holds no solid for the porosity to account for, so there the field is optional, defaults to 1 and may take no other value.
 
   ```{list-table}
 
@@ -132,7 +133,10 @@ Note that changing one of the two volumes leaves the other one untouched, so the
 
 `FLOWRATE_FILTER`
 
-: Flow rate of pure liquid without components (optional, defaults to $0$)
+: Flow rate of pure liquid without components (optional, defaults to $0$).
+  Only available for $\texttt{UNIT_TYPE} = \texttt{STIRRED_TANK}$: a column of
+  $\texttt{SPATIAL_RESOLUTION_BULK} = \texttt{0D}$ is a column, and all of what flows into a
+  column flows out of it again.
 
   **Unit:** $\mathrm{m}^{3}\,\mathrm{s}^{-1}$
 

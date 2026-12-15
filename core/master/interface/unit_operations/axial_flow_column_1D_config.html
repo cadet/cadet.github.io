@@ -573,10 +573,10 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column-model-1d">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-liquid-reaction-yyy">Group /input/model/unit_XXX/liquid_reaction_YYY</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-particle-type-xxx">Group /input/model/unit_XXX/particle_type_XXX</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column-model-1d">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-discretization-numerical-methods">Spatial discretization - Numerical Methods</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discontinuous-galerkin">Discontinuous Galerkin</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-volumes">Finite Volumes</a></li>
@@ -695,14 +695,31 @@
 
   <section class="tex2jax_ignore mathjax_ignore" id="axial-flow-column-1d-config">
 <span id="axial-flow-column-1d"></span><h1>Axial Flow Column 1D<a class="headerlink" href="#axial-flow-column-1d-config" title="Link to this heading">#</a></h1>
-<section id="group-input-model-unit-xxx-unit-type-column-model-1d">
-<h2>Group /input/model/unit_XXX - UNIT_TYPE - COLUMN_MODEL_1D<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-column-model-1d" title="Link to this heading">#</a></h2>
+<section id="group-input-model-unit-xxx-unit-type-column">
+<h2>Group /input/model/unit_XXX - UNIT_TYPE - COLUMN<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-column" title="Link to this heading">#</a></h2>
 <dl class="simple myst">
-<dt><code class="docutils literal notranslate"><span class="pre">UNIT_TYPE</span></code></dt><dd><p>Specifies the type of unit operation model</p>
+<dt><code class="docutils literal notranslate"><span class="pre">UNIT_TYPE</span></code></dt><dd><p>Specifies the type of unit operation model. The three model names are shorthands for a one
+dimensional <span class="math notranslate nohighlight">\(\texttt{COLUMN}\)</span> that additionally check that every particle type matches the
+particle model the name stands for, see <a class="reference internal" href="particle_config.html#particle-model-config"><span class="std std-ref">Particle Model</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{COLUMN_MODEL_1D}\)</span></p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{COLUMN}\)</span>, <span class="math notranslate nohighlight">\(\texttt{GENERAL_RATE_MODEL}\)</span>, <span class="math notranslate nohighlight">\(\texttt{LUMPED_RATE_MODEL_WITH_PORES}\)</span>, <span class="math notranslate nohighlight">\(\texttt{LUMPED_RATE_MODEL_WITHOUT_PORES}\)</span></p></td>
+<td><p><strong>Length:</strong> 1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPATIAL_RESOLUTION_BULK</span></code></dt><dd><p>Spatial resolution of the bulk phase. Optional, defaults to <span class="math notranslate nohighlight">\(\texttt{1D}\)</span>, and only read for
+<span class="math notranslate nohighlight">\(\texttt{UNIT_TYPE} = \texttt{COLUMN}\)</span>: the three model names are one dimensional.
+<span class="math notranslate nohighlight">\(\texttt{0D}\)</span> selects a well mixed vessel of constant volume, see <a class="reference internal" href="cstr.html#cstr-config"><span class="std std-ref">Continuous stirred tank reactor model</span></a>, and
+<span class="math notranslate nohighlight">\(\texttt{2D}\)</span> a column that is also resolved in the radial direction, see
+<a class="reference internal" href="axial_flow_column_2D_config.html#axial-flow-column-2d-config"><span class="std std-ref">Axial Flow Column 2D</span></a>. <span class="math notranslate nohighlight">\(\texttt{3D}\)</span> is not implemented.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{0D}\)</span>, <span class="math notranslate nohighlight">\(\texttt{1D}\)</span>, <span class="math notranslate nohighlight">\(\texttt{2D}\)</span></p></td>
 <td><p><strong>Length:</strong> 1</p></td>
 </tr>
 </tbody>
@@ -713,7 +730,7 @@
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{AXIAL_FLOW_CYLINDER}\)</span></p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{CYLINDER}\)</span></p></td>
 <td><p><strong>Length:</strong> 1</p></td>
 </tr>
 </tbody>
@@ -755,11 +772,13 @@
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">FORWARD_FLOW</span></code></dt><dd><p>Flow direction of the column.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">FLOW_DIRECTION</span></code></dt><dd><p>Direction the flow runs in, independently of the volumetric flow rate of the connection, which
+is a magnitude and must not be negative. <span class="math notranslate nohighlight">\(1\)</span> is the default direction, in which the fluid enters
+at <span class="math notranslate nohighlight">\(x = 0\)</span> and leaves at <span class="math notranslate nohighlight">\(x = \texttt{BED_LENGTH}\)</span>; <span class="math notranslate nohighlight">\(-1\)</span> swaps the two ends.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
-<tr class="row-odd"><td><p><strong>Type:</strong> bool</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{0,1\}\)</span></p></td>
+<tr class="row-odd"><td><p><strong>Type:</strong> int</p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{-1,1\}\)</span></p></td>
 <td><p><strong>Length:</strong> 1 or NSEC</p></td>
 </tr>
 </tbody>
@@ -779,6 +798,11 @@ CADET-Core multiplies the profile with the geometric cross section area of the c
 itself, so no further field has to be adjusted.
 It requires <code class="docutils literal notranslate"><span class="pre">SPATIAL_METHOD</span></code> <span class="math notranslate nohighlight">\(= \texttt{DG}\)</span> and <code class="docutils literal notranslate"><span class="pre">USE_COLLOCATION_DG</span></code> <span class="math notranslate nohighlight">\(= 0\)</span>,
 since the collocation operator bakes a constant coefficient into its operators.</p>
+<p>A column without particles (<code class="docutils literal notranslate"><span class="pre">NPARTYPE</span></code> <span class="math notranslate nohighlight">\(= 0\)</span>) has no packing for the bulk liquid to flow
+around: the field may then be left out, and the only value it may take is <span class="math notranslate nohighlight">\(1.0\)</span>, a single one.
+A shape along the flow path is a statement about the geometry there and belongs into
+<code class="docutils literal notranslate"><span class="pre">CROSS_SECTIONAL_AREA_AT_NODES</span></code> of <span class="math notranslate nohighlight">\(\texttt{GEOMETRY} = \texttt{USER_DEFINED}\)</span>, see
+<a class="reference internal" href="smoothly_varying_column_1D_config.html#smoothly-varying-column-1d-config"><span class="std std-ref">Smoothly Varying Cross Section Column 1D</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> double</p></td>
@@ -798,6 +822,8 @@ for every geometry under the same conditions as a nodal <code class="docutils li
 The solid phase source is evaluated at the discrete points, i.e. by collocation of the element
 integral that weights it with the solid cross section area, which is exact whenever the
 porosity is constant on an element.</p>
+<p>A column without particles (<code class="docutils literal notranslate"><span class="pre">NPARTYPE</span></code> <span class="math notranslate nohighlight">\(= 0\)</span>) holds nothing but bulk liquid: the field may
+then be left out, and the only value it may take is <span class="math notranslate nohighlight">\(1.0\)</span>, a single one.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> double</p></td>
@@ -810,7 +836,7 @@ porosity is constant on an element.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">FLOW_AREA_QUADRATURE_POLYDEG</span></code></dt><dd><p>Polynomial degree the flow through area <span class="math notranslate nohighlight">\(w(x) = \varepsilon_c(x) A(x)\)</span> is integrated
 exactly with when the element integrals are evaluated by Gauss quadrature, i.e. for
-<code class="docutils literal notranslate"><span class="pre">GEOMETRY</span></code> <span class="math notranslate nohighlight">\(= \texttt{SMOOTHLY_VARYING}\)</span> and for an axially varying porosity on any
+<code class="docutils literal notranslate"><span class="pre">GEOMETRY</span></code> <span class="math notranslate nohighlight">\(= \texttt{USER_DEFINED}\)</span> and for an axially varying porosity on any
 geometry, see <a class="reference internal" href="../../modelling/unit_operations/general_rate_model.html#muopgrmvaryingporosity"><span class="std std-ref">Axially varying bulk porosity</span></a>. Optional; defaults to <code class="docutils literal notranslate"><span class="pre">POLYDEG</span></code>, which
 integrates the nodal interpolant of <span class="math notranslate nohighlight">\(w\)</span> exactly and is all the transport operator can
 profit from.
@@ -928,8 +954,8 @@ The ordering of the state vector is defined in <a class="reference internal" hre
 <h2>Group /input/model/unit_XXX/particle_type_XXX<a class="headerlink" href="#group-input-model-unit-xxx-particle-type-xxx" title="Link to this heading">#</a></h2>
 <p>Each particle type is specified in another subgroup <code class="docutils literal notranslate"><span class="pre">particle_type_XXX</span></code>, see <a class="reference internal" href="particle_config.html#particle-model-config"><span class="std std-ref">Particle Model</span></a>.</p>
 </section>
-<section id="group-input-model-unit-xxx-discretization-unit-type-column-model-1d">
-<h2>Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN_MODEL_1D<a class="headerlink" href="#group-input-model-unit-xxx-discretization-unit-type-column-model-1d" title="Link to this heading">#</a></h2>
+<section id="group-input-model-unit-xxx-discretization-unit-type-column">
+<h2>Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN<a class="headerlink" href="#group-input-model-unit-xxx-discretization-unit-type-column" title="Link to this heading">#</a></h2>
 <dl class="simple myst">
 <dt><code class="docutils literal notranslate"><span class="pre">USE_ANALYTIC_JACOBIAN</span></code></dt><dd><p>Determines whether analytically computed Jacobian matrix (faster) is used (value is 1) instead of Jacobians generated by algorithmic differentiation (slower, value is 0)</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1183,10 +1209,10 @@ Prohibits mix of particle types and mix of FV, DG discretizations for bulk and p
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column-model-1d">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-liquid-reaction-yyy">Group /input/model/unit_XXX/liquid_reaction_YYY</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-particle-type-xxx">Group /input/model/unit_XXX/particle_type_XXX</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column-model-1d">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spatial-discretization-numerical-methods">Spatial discretization - Numerical Methods</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discontinuous-galerkin">Discontinuous Galerkin</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-volumes">Finite Volumes</a></li>

@@ -573,9 +573,9 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-multi-channel-transport">Group /input/model/unit_XXX - UNIT_TYPE = MULTI_CHANNEL_TRANSPORT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-multichannel">Group /input/model/unit_XXX - UNIT_TYPE = MULTICHANNEL</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-liquid-reaction-yyy">Group /input/model/unit_XXX/liquid_reaction_YYY</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-multi-channel-transport">Group /input/model/unit_XXX/discretization - UNIT_TYPE = MULTI_CHANNEL_TRANSPORT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-multichannel">Group /input/model/unit_XXX/discretization - UNIT_TYPE = MULTICHANNEL</a></li>
 </ul>
             </nav>
         </div>
@@ -691,15 +691,15 @@
 
   <section class="tex2jax_ignore mathjax_ignore" id="multi-channel-transport-model-config">
 <span id="multichannel-transport-model-mct-model"></span><h1>Multichannel Transport model (MCT model)<a class="headerlink" href="#multi-channel-transport-model-config" title="Link to this heading">#</a></h1>
-<section id="group-input-model-unit-xxx-unit-type-multi-channel-transport">
-<h2>Group /input/model/unit_XXX - UNIT_TYPE = MULTI_CHANNEL_TRANSPORT<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-multi-channel-transport" title="Link to this heading">#</a></h2>
+<section id="group-input-model-unit-xxx-unit-type-multichannel">
+<h2>Group /input/model/unit_XXX - UNIT_TYPE = MULTICHANNEL<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-multichannel" title="Link to this heading">#</a></h2>
 <p>For information on model equations, refer to <a class="reference internal" href="../../modelling/unit_operations/multi_channel_transport_model.html#multi-channel-transport-model-model"><span class="std std-ref">Multichannel Transport model (MCT model)</span></a>.</p>
 <dl class="simple myst">
 <dt><code class="docutils literal notranslate"><span class="pre">UNIT_TYPE</span></code></dt><dd><p>Specifies the type of unit operation model</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{MULTI_CHANNEL_TRANSPORT}\)</span></p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{MULTICHANNEL}\)</span></p></td>
 <td><p><strong>Length:</strong> 1</p></td>
 </tr>
 </tbody>
@@ -798,31 +798,19 @@ The ordering of the state vector is defined in <a class="reference internal" hre
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">VELOCITY</span></code></dt><dd><p>Velocity</p>
-<p><strong>Unit:</strong> <span class="math notranslate nohighlight">\(\mathrm{m}\,\mathrm{s}^{-1}\)</span></p>
-<p>Optional; if left out, the velocity is inferred from the volumetric flow rates of the network connections. Indicates flow direction in each channel (forward if value is positive, backward if value is negative), see Section <a class="reference internal" href="../../modelling/unit_operations/2d_general_rate_model.html#muopgrmflow2d"><span class="std std-ref">Specification of flow rate / velocity and direction</span></a>. In case of a spatially inhomogeneous setting, the <span class="math notranslate nohighlight">\(\texttt{SENS_PARTYPE}\)</span> field is used for indexing the channel when specifying parameter sensitivities.</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<tbody>
-<tr class="row-odd"><td><p><strong>Type:</strong> double</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\mathbb{R}\)</span></p></td>
-<td><p><strong>Length:</strong> see <span class="math notranslate nohighlight">\(\texttt{VELOCITY_MULTIPLEX}\)</span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</dd>
-<dt><code class="docutils literal notranslate"><span class="pre">VELOCITY_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{VELOCITY}\)</span>. Determines whether <span class="math notranslate nohighlight">\(\texttt{VELOCITY}\)</span> is treated as channel- and/or section-independent. This field is optional. When left out, multiplexing behavior is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{VELOCITY}\)</span>. Valid modes are:</p>
-<ol class="arabic simple" start="0">
-<li><p>Channel-independent, section-independent; length of <span class="math notranslate nohighlight">\(\texttt{VELOCITY}\)</span> is 1</p></li>
-<li><p>Channel-dependent, section-independent; length of <span class="math notranslate nohighlight">\(\texttt{VELOCITY}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NCHANNEL}\)</span></p></li>
-<li><p>Section-dependent; length of <span class="math notranslate nohighlight">\(\texttt{VELOCITY}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NSEC}\)</span></p></li>
-<li><p>Channel-dependent, section-dependent; length of <span class="math notranslate nohighlight">\(\texttt{VELOCITY}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NCHANNEL} \cdot \texttt{NSEC}\)</span>; ordering is section-major</p></li>
-</ol>
+<dt><code class="docutils literal notranslate"><span class="pre">FLOW_DIRECTION</span></code></dt><dd><p>Direction the flow runs in, independently of the volumetric flow rate of the connection, which
+is a magnitude and must not be negative. <span class="math notranslate nohighlight">\(1\)</span> is the default direction, in which the fluid enters
+at <span class="math notranslate nohighlight">\(x = 0\)</span> and leaves at <span class="math notranslate nohighlight">\(x = \texttt{BED_LENGTH}\)</span>; <span class="math notranslate nohighlight">\(-1\)</span> swaps the two ends. Channels may run in
+opposite directions, which is how a counter current setting is expressed, see Section
+<a class="reference internal" href="../../modelling/unit_operations/2d_general_rate_model.html#muopgrmflow2d"><span class="std std-ref">Specification of flow rate / velocity and direction</span></a>. In case of a spatially inhomogeneous setting, the <span class="math notranslate nohighlight">\(\texttt{SENS_PARTYPE}\)</span>
+field is used for indexing the channel.</p>
+<p>The interstitial velocity itself is not an input: it follows from the volumetric flow rate of
+the network connection and <span class="math notranslate nohighlight">\(\texttt{CHANNEL_CROSS_SECTION_AREAS}\)</span>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> int</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{0, \dots, 3 \}\)</span></p></td>
-<td><p><strong>Length:</strong> 1</p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{-1,1\}\)</span></p></td>
+<td><p><strong>Length:</strong> 1, <span class="math notranslate nohighlight">\(\texttt{NCHANNEL}\)</span>, or <span class="math notranslate nohighlight">\(\texttt{NCHANNEL} \cdot \texttt{NSEC}\)</span> (section-major)</p></td>
 </tr>
 </tbody>
 </table>
@@ -918,8 +906,8 @@ This parameter determines the saturation limit for the Langmuir-type exchange ki
 <h2>Group /input/model/unit_XXX/liquid_reaction_YYY<a class="headerlink" href="#group-input-model-unit-xxx-liquid-reaction-yyy" title="Link to this heading">#</a></h2>
 <p>Each reaction is specified in another subgroup <code class="docutils literal notranslate"><span class="pre">liquid_reaction_YYY</span></code>, see <a class="reference internal" href="../reaction/index.html#ffreaction"><span class="std std-ref">Reaction models</span></a>.</p>
 </section>
-<section id="group-input-model-unit-xxx-discretization-unit-type-multi-channel-transport">
-<h2>Group /input/model/unit_XXX/discretization - UNIT_TYPE = MULTI_CHANNEL_TRANSPORT<a class="headerlink" href="#group-input-model-unit-xxx-discretization-unit-type-multi-channel-transport" title="Link to this heading">#</a></h2>
+<section id="group-input-model-unit-xxx-discretization-unit-type-multichannel">
+<h2>Group /input/model/unit_XXX/discretization - UNIT_TYPE = MULTICHANNEL<a class="headerlink" href="#group-input-model-unit-xxx-discretization-unit-type-multichannel" title="Link to this heading">#</a></h2>
 <dl class="simple myst">
 <dt><code class="docutils literal notranslate"><span class="pre">USE_ANALYTIC_JACOBIAN</span></code></dt><dd><p>Determines whether analytically computed Jacobian matrix (faster) is used (value is 1) instead of Jacobians generated by algorithmic differentiation (slower, value is 0)</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -1023,9 +1011,9 @@ This parameter determines the saturation limit for the Langmuir-type exchange ki
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-multi-channel-transport">Group /input/model/unit_XXX - UNIT_TYPE = MULTI_CHANNEL_TRANSPORT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-multichannel">Group /input/model/unit_XXX - UNIT_TYPE = MULTICHANNEL</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-liquid-reaction-yyy">Group /input/model/unit_XXX/liquid_reaction_YYY</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-multi-channel-transport">Group /input/model/unit_XXX/discretization - UNIT_TYPE = MULTI_CHANNEL_TRANSPORT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-multichannel">Group /input/model/unit_XXX/discretization - UNIT_TYPE = MULTICHANNEL</a></li>
 </ul>
   </nav></div>
 

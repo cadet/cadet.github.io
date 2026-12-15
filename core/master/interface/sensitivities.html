@@ -854,15 +854,19 @@ central finite differences.</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BED_LENGTH</span></code></p></td>
 <td><p>DG discretized radial flow and frustum columns</p></td>
-<td><p>Use the finite volume discretization, which rebuilds its cell geometry when the bed length changes. This requires an equidistant grid; a <code class="docutils literal notranslate"><span class="pre">GRID_FACES</span></code> grid prescribes the cell faces independently of the bed length and rejects this sensitivity as well.</p></td>
+<td><p>Use the finite volume discretization, which rebuilds its cell geometry when the bed length changes. This requires an equidistant grid; a <code class="docutils literal notranslate"><span class="pre">GRID_FACES</span></code> grid is laid out once and is not rebuilt, so it rejects this sensitivity as well.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">COL_RADIUS_SMALL_END</span></code>, <code class="docutils literal notranslate"><span class="pre">COL_RADIUS_LARGE_END</span></code></p></td>
 <td><p>DG discretized radial flow and frustum columns</p></td>
 <td><p>Approximate with finite differences. The finite volume discretization of these geometries derives the end radii from the cross section areas and has no such parameter.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COL_DISPERSION_RADIAL</span></code>, <code class="docutils literal notranslate"><span class="pre">COL_RADIUS</span></code>, <code class="docutils literal notranslate"><span class="pre">BED_LENGTH</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">COL_DISPERSION_RADIAL</span></code>, <code class="docutils literal notranslate"><span class="pre">CROSS_SECTION_AREA</span></code>, <code class="docutils literal notranslate"><span class="pre">BED_LENGTH</span></code></p></td>
 <td><p>DG discretized 2D column model</p></td>
 <td><p>Approximate with finite differences. Note that <code class="docutils literal notranslate"><span class="pre">COL_DISPERSION_AXIAL</span></code> <em>is</em> available for this model.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VELOCITY</span></code></p></td>
+<td><p>2D column models, multi channel transport model</p></td>
+<td><p>The interstitial velocity of these models is not an input but follows from the volumetric flow rate and the flow through area, so there is no such parameter. Take the sensitivity with respect to the flow rate or the area instead.</p></td>
 </tr>
 </tbody>
 </table>

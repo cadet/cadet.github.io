@@ -728,7 +728,7 @@ Continuous dependence of the parameters can be realized by piecewise constant ap
  \end{aligned}\]</div>
 <p>While the inner condition Eq.<a class="reference internal" href="#equation-bcradial2dinner">29</a> represents symmetry at the column center, the outer condition Eq. <a class="reference internal" href="#equation-bcradial2douter">30</a> is a no-flux condition.</p>
 <p>Using the inlet boundary condition Eq. <a class="reference internal" href="#equation-bcinlet2d">27</a>, each radial zone is equipped with its own inlet and outlet port.
-That is, this unit operation has as many inlet and outlet ports as it has radial zones (parameter <code class="docutils literal notranslate"><span class="pre">NRAD</span></code> in the <code class="docutils literal notranslate"><span class="pre">discretization</span></code> group).
+That is, this unit operation has as many inlet and outlet ports as it has radial zones (parameter <code class="docutils literal notranslate"><span class="pre">RADIAL_NCOL</span></code> in the <code class="docutils literal notranslate"><span class="pre">discretization</span></code> group).
 This allows each radial zone to have its own inlet profile, which enables modeling of flow distribution in the frits by sending the feed through varying hold-up volumes before injecting it into a radial zone.</p>
 <section id="muopgrmflow2d">
 <span id="specification-of-flow-rate-velocity-and-direction"></span><h2>Specification of flow rate / velocity and direction<a class="headerlink" href="#muopgrmflow2d" title="Link to this heading">#</a></h2>
@@ -738,11 +738,12 @@ This allows each radial zone to have its own inlet profile, which enables modeli
     u_k = u_{\text{int},k} = \frac{F_{\text{in},k}}{\pi \left( \rho_{k+1}^2 - \rho_k^2 \right) \varepsilon_{c,k}},
 \end{aligned}\]</div>
 <p>where <span class="math notranslate nohighlight">\(F_{\text{in},k}\)</span> denotes the volumetric flow rate into zone <span class="math notranslate nohighlight">\(k\)</span>.</p>
-<p>The direction of flow inside the radial zone of the unit operation is governed by the sign of the interstitial velocity <span class="math notranslate nohighlight">\(u_k\)</span>.
-A positive sign results in (standard) forward flow, whereas a negative sign reverses the flow direction.
-Note that in case of reversed flow, the chromatogram is returned at the unit operation’s <em>inlet</em> port, which may not be returned from simulation by default.</p>
+<p>The direction of flow inside the radial zone of the unit operation is stated by <span class="math notranslate nohighlight">\(\texttt{FLOW_DIRECTION}\)</span>, one value per radial zone and section.
+A value of <span class="math notranslate nohighlight">\(1\)</span> results in (standard) forward flow, whereas <span class="math notranslate nohighlight">\(-1\)</span> reverses the flow direction.
+Note that in case of reversed flow, the chromatogram is returned at the unit operation’s <em>inlet</em> port, which may not be returned from simulation by default.
+Reversed flow requires <span class="math notranslate nohighlight">\(\texttt{SPATIAL_METHOD} = \texttt{FV}\)</span>: the inlet boundary condition of the DG operator sits at <span class="math notranslate nohighlight">\(x = 0\)</span> whichever way the flow runs, so <span class="math notranslate nohighlight">\(-1\)</span> is refused there.</p>
 <p>Note that, contrary to the standard general rate model as presented in Section <a class="reference internal" href="general_rate_model.html#general-rate-model-model"><span class="std std-ref">General rate model (GRM)</span></a>, the interstitial flow rate is always given by the volumetric flow rate.
-The velocity parameter only determines the flow direction.</p>
+The velocity is not an input of this model.</p>
 <p>This model follows the unified and composable modeling framework presented in <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../../zbibliography.html#id2" title="Jan Michael Breuer, Samuel Leweke, Johannes Schmölder, Antonia Berger, Gregor J. Gassner, and Eric von Lieres. A unified and composable framework for modeling packed-bed liquid chromatography. arXiv preprint arXiv:2610.33269, 2026. arXiv:2610.33269, doi:10.48550/arXiv.2610.33269.">9</a>]</span>.</p>
 <p>For information on model parameters see <a class="reference internal" href="../../interface/unit_operations/axial_flow_column_2D_config.html#axial-flow-column-2d-config"><span class="std std-ref">Axial Flow Column 2D</span></a> and <a class="reference internal" href="../../interface/unit_operations/particle_config.html#particle-model-config"><span class="std std-ref">Particle Model</span></a>.</p>
 </section>

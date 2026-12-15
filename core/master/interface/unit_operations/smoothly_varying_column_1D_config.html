@@ -573,8 +573,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column-model-1d">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column-model-1d">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN</a></li>
 </ul>
             </nav>
         </div>
@@ -690,11 +690,11 @@
 
   <section class="tex2jax_ignore mathjax_ignore" id="smoothly-varying-column-1d-config">
 <span id="smoothly-varying-cross-section-column-1d"></span><h1>Smoothly Varying Cross Section Column 1D<a class="headerlink" href="#smoothly-varying-column-1d-config" title="Link to this heading">#</a></h1>
-<section id="group-input-model-unit-xxx-unit-type-column-model-1d">
-<h2>Group /input/model/unit_XXX - UNIT_TYPE - COLUMN_MODEL_1D<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-column-model-1d" title="Link to this heading">#</a></h2>
+<section id="group-input-model-unit-xxx-unit-type-column">
+<h2>Group /input/model/unit_XXX - UNIT_TYPE - COLUMN<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-column" title="Link to this heading">#</a></h2>
 <p>This geometry describes an axial flow column whose cross section area varies smoothly along
 the flow path and is prescribed by the user, see <a class="reference internal" href="../../modelling/unit_operations/general_rate_model.html#muopgrmsmoothlyvarying"><span class="std std-ref">Smoothly varying cross section GRM</span></a>.
-It is selected by <code class="docutils literal notranslate"><span class="pre">GEOMETRY</span></code> <span class="math notranslate nohighlight">\(= \texttt{SMOOTHLY_VARYING}\)</span> and is only available for the
+It is selected by <code class="docutils literal notranslate"><span class="pre">GEOMETRY</span></code> <span class="math notranslate nohighlight">\(= \texttt{USER_DEFINED}\)</span> and is only available for the
 DG spatial discretization, since the area is given at the DG nodes.</p>
 <p>Only the geometry fields differ from the axial flow cylinder; all remaining fields of the unit
 (<code class="docutils literal notranslate"><span class="pre">NCOMP</span></code>, <code class="docutils literal notranslate"><span class="pre">COL_POROSITY</span></code>, <code class="docutils literal notranslate"><span class="pre">TOTAL_POROSITY</span></code>, <code class="docutils literal notranslate"><span class="pre">NPARTYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">PAR_TYPE_VOLFRAC</span></code>,
@@ -703,11 +703,28 @@ discretization group) are identical to <a class="reference internal" href="axial
 In particular, <code class="docutils literal notranslate"><span class="pre">COL_POROSITY</span></code> may be given per DG node here just as it may be for every other
 geometry, see <a class="reference internal" href="../../modelling/unit_operations/general_rate_model.html#muopgrmvaryingporosity"><span class="std std-ref">Axially varying bulk porosity</span></a>.</p>
 <dl class="simple myst">
-<dt><code class="docutils literal notranslate"><span class="pre">UNIT_TYPE</span></code></dt><dd><p>Specifies the type of unit operation model</p>
+<dt><code class="docutils literal notranslate"><span class="pre">UNIT_TYPE</span></code></dt><dd><p>Specifies the type of unit operation model. The three model names are shorthands for a one
+dimensional <span class="math notranslate nohighlight">\(\texttt{COLUMN}\)</span> that additionally check that every particle type matches the
+particle model the name stands for, see <a class="reference internal" href="particle_config.html#particle-model-config"><span class="std std-ref">Particle Model</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{COLUMN_MODEL_1D}\)</span></p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{COLUMN}\)</span>, <span class="math notranslate nohighlight">\(\texttt{GENERAL_RATE_MODEL}\)</span>, <span class="math notranslate nohighlight">\(\texttt{LUMPED_RATE_MODEL_WITH_PORES}\)</span>, <span class="math notranslate nohighlight">\(\texttt{LUMPED_RATE_MODEL_WITHOUT_PORES}\)</span></p></td>
+<td><p><strong>Length:</strong> 1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">SPATIAL_RESOLUTION_BULK</span></code></dt><dd><p>Spatial resolution of the bulk phase. Optional, defaults to <span class="math notranslate nohighlight">\(\texttt{1D}\)</span>, and only read for
+<span class="math notranslate nohighlight">\(\texttt{UNIT_TYPE} = \texttt{COLUMN}\)</span>: the three model names are one dimensional.
+<span class="math notranslate nohighlight">\(\texttt{0D}\)</span> selects a well mixed vessel of constant volume, see <a class="reference internal" href="cstr.html#cstr-config"><span class="std std-ref">Continuous stirred tank reactor model</span></a>, and
+<span class="math notranslate nohighlight">\(\texttt{2D}\)</span> a column that is also resolved in the radial direction, see
+<a class="reference internal" href="axial_flow_column_2D_config.html#axial-flow-column-2d-config"><span class="std std-ref">Axial Flow Column 2D</span></a>. <span class="math notranslate nohighlight">\(\texttt{3D}\)</span> is not implemented.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<tbody>
+<tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{0D}\)</span>, <span class="math notranslate nohighlight">\(\texttt{1D}\)</span>, <span class="math notranslate nohighlight">\(\texttt{2D}\)</span></p></td>
 <td><p><strong>Length:</strong> 1</p></td>
 </tr>
 </tbody>
@@ -718,7 +735,7 @@ geometry, see <a class="reference internal" href="../../modelling/unit_operation
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{SMOOTHLY_VARYING}\)</span></p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{USER_DEFINED}\)</span></p></td>
 <td><p><strong>Length:</strong> 1</p></td>
 </tr>
 </tbody>
@@ -761,13 +778,14 @@ coordinates.</p>
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">FORWARD_FLOW</span></code></dt><dd><p>Flow direction of the column. If set to 1, the flow runs from <span class="math notranslate nohighlight">\(x = 0\)</span> towards
-<span class="math notranslate nohighlight">\(x = \texttt{BED_LENGTH}\)</span>, i.e. the inlet is the end whose area is the first entry of
-<code class="docutils literal notranslate"><span class="pre">CROSS_SECTIONAL_AREA_AT_NODES</span></code>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">FLOW_DIRECTION</span></code></dt><dd><p>Direction the flow runs in, independently of the volumetric flow rate of the connection, which
+is a magnitude and must not be negative. <span class="math notranslate nohighlight">\(1\)</span> is the default direction, in which the flow runs
+from <span class="math notranslate nohighlight">\(x = 0\)</span> towards <span class="math notranslate nohighlight">\(x = \texttt{BED_LENGTH}\)</span>, i.e. the inlet is the end whose area is the
+first entry of <code class="docutils literal notranslate"><span class="pre">CROSS_SECTIONAL_AREA_AT_NODES</span></code>; <span class="math notranslate nohighlight">\(-1\)</span> swaps the two ends.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
-<tr class="row-odd"><td><p><strong>Type:</strong> bool</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{0,1\}\)</span></p></td>
+<tr class="row-odd"><td><p><strong>Type:</strong> int</p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\{-1,1\}\)</span></p></td>
 <td><p><strong>Length:</strong> 1 or NSEC</p></td>
 </tr>
 </tbody>
@@ -776,8 +794,8 @@ coordinates.</p>
 </dd>
 </dl>
 </section>
-<section id="group-input-model-unit-xxx-discretization-unit-type-column-model-1d">
-<h2>Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN_MODEL_1D<a class="headerlink" href="#group-input-model-unit-xxx-discretization-unit-type-column-model-1d" title="Link to this heading">#</a></h2>
+<section id="group-input-model-unit-xxx-discretization-unit-type-column">
+<h2>Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN<a class="headerlink" href="#group-input-model-unit-xxx-discretization-unit-type-column" title="Link to this heading">#</a></h2>
 <p>The discretization group is the one of <a class="reference internal" href="axial_flow_column_1D_config.html#axial-flow-column-1d-config"><span class="std std-ref">Axial Flow Column 1D</span></a>, with two restrictions:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">SPATIAL_METHOD</span></code> must be <span class="math notranslate nohighlight">\(\texttt{DG}\)</span>. There is no Finite Volume variant of this
@@ -838,8 +856,8 @@ recomputed whenever the discretization is refined.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column-model-1d">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column-model-1d">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN_MODEL_1D</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-column">Group /input/model/unit_XXX - UNIT_TYPE - COLUMN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization-unit-type-column">Group /input/model/unit_XXX/discretization - UNIT_TYPE - COLUMN</a></li>
 </ul>
   </nav></div>
 

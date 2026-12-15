@@ -573,7 +573,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-cstr">Group /input/model/unit_XXX - UNIT_TYPE = CSTR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-stirred-tank">Group /input/model/unit_XXX - UNIT_TYPE = STIRRED_TANK</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-particle-type-xxx">Group /input/model/unit_XXX/particle_type_XXX</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-particle-type-xxx-adsorption">Group /input/model/unit_XXX/particle_type_XXX/adsorption</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization">Group /input/model/unit_XXX/discretization</a></li>
@@ -693,15 +693,15 @@
 
   <section class="tex2jax_ignore mathjax_ignore" id="cstr-config">
 <span id="continuous-stirred-tank-reactor-model"></span><h1>Continuous stirred tank reactor model<a class="headerlink" href="#cstr-config" title="Link to this heading">#</a></h1>
-<section id="group-input-model-unit-xxx-unit-type-cstr">
-<h2>Group /input/model/unit_XXX - UNIT_TYPE = CSTR<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-cstr" title="Link to this heading">#</a></h2>
+<section id="group-input-model-unit-xxx-unit-type-stirred-tank">
+<h2>Group /input/model/unit_XXX - UNIT_TYPE = STIRRED_TANK<a class="headerlink" href="#group-input-model-unit-xxx-unit-type-stirred-tank" title="Link to this heading">#</a></h2>
 <p>For information on model equations, refer to <a class="reference internal" href="../../modelling/unit_operations/cstr.html#cstr-model"><span class="std std-ref">Continuous stirred tank reactor model (CSTR)</span></a>.</p>
 <dl class="simple myst">
 <dt><code class="docutils literal notranslate"><span class="pre">UNIT_TYPE</span></code></dt><dd><p>Specifies the type of unit operation model</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> string</p></td>
-<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{CSTR}\)</span></p></td>
+<td><p><strong>Range:</strong> <span class="math notranslate nohighlight">\(\texttt{STIRRED_TANK}\)</span></p></td>
 <td><p><strong>Length:</strong> 1</p></td>
 </tr>
 </tbody>
@@ -779,7 +779,8 @@ Without particles, <span class="math notranslate nohighlight">\(\texttt{NPARTYPE
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">LIQUID_VOLUME</span></code></dt><dd><p>Prescribed volume of the bulk liquid. Requires the flow rates to cancel in every section, that is <span class="math notranslate nohighlight">\(F_{\text{in}} = F_{\text{out}} + F_{\text{filter}}\)</span>.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">LIQUID_VOLUME</span></code></dt><dd><p>Prescribed volume of the bulk liquid. Requires the flow rates to cancel at every time of every section, that is <span class="math notranslate nohighlight">\(F_{\text{in}}(t) = F_{\text{out}}(t) + F_{\text{filter}}\)</span>.
+Flow rates that vary within a section, see <span class="math notranslate nohighlight">\(\texttt{CONNECTIONS_INCLUDE_DYNAMIC_FLOW}\)</span>, therefore have to cancel in each of their coefficients; the filter flow rate is constant within a section and enters the constant one.</p>
 <p><strong>Unit:</strong> <span class="math notranslate nohighlight">\(\mathrm{m}^{3}\)</span></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
@@ -791,7 +792,7 @@ Without particles, <span class="math notranslate nohighlight">\(\texttt{NPARTYPE
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">COL_POROSITY</span></code> / <code class="docutils literal notranslate"><span class="pre">TOTAL_POROSITY</span></code></dt><dd><p>Ratio of the bulk liquid volume to the total volume, <span class="math notranslate nohighlight">\(\varepsilon = V^{\ell} / (V^{\ell} + V^{p})\)</span>, where <span class="math notranslate nohighlight">\(V^{p}\)</span> is the total volume of the particles including their pore liquid. Which of the two names applies is described above. Only used together with <span class="math notranslate nohighlight">\(\texttt{LIQUID_VOLUME}\)</span> and fixes the particle volume to <span class="math notranslate nohighlight">\(V^{p} = V^{\ell} (1 - \varepsilon) / \varepsilon\)</span>. Required if <span class="math notranslate nohighlight">\(\texttt{NPARTYPE} \geq 1\)</span>, otherwise optional and defaulting to 1.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">COL_POROSITY</span></code> / <code class="docutils literal notranslate"><span class="pre">TOTAL_POROSITY</span></code></dt><dd><p>Ratio of the bulk liquid volume to the total volume, <span class="math notranslate nohighlight">\(\varepsilon = V^{\ell} / (V^{\ell} + V^{p})\)</span>, where <span class="math notranslate nohighlight">\(V^{p}\)</span> is the total volume of the particles including their pore liquid. Which of the two names applies is described above. Only used together with <span class="math notranslate nohighlight">\(\texttt{LIQUID_VOLUME}\)</span> and fixes the particle volume to <span class="math notranslate nohighlight">\(V^{p} = V^{\ell} (1 - \varepsilon) / \varepsilon\)</span>. Required if <span class="math notranslate nohighlight">\(\texttt{NPARTYPE} \geq 1\)</span>. A vessel without particles holds no solid for the porosity to account for, so there the field is optional, defaults to 1 and may take no other value.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
 <tr class="row-odd"><td><p><strong>Type:</strong> double</p></td>
@@ -819,7 +820,10 @@ The ordering of the state vector is defined in <a class="reference internal" hre
 </table>
 </div>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">FLOWRATE_FILTER</span></code></dt><dd><p>Flow rate of pure liquid without components (optional, defaults to <span class="math notranslate nohighlight">\(0\)</span>)</p>
+<dt><code class="docutils literal notranslate"><span class="pre">FLOWRATE_FILTER</span></code></dt><dd><p>Flow rate of pure liquid without components (optional, defaults to <span class="math notranslate nohighlight">\(0\)</span>).
+Only available for <span class="math notranslate nohighlight">\(\texttt{UNIT_TYPE} = \texttt{STIRRED_TANK}\)</span>: a column of
+<span class="math notranslate nohighlight">\(\texttt{SPATIAL_RESOLUTION_BULK} = \texttt{0D}\)</span> is a column, and all of what flows into a
+column flows out of it again.</p>
 <p><strong>Unit:</strong> <span class="math notranslate nohighlight">\(\mathrm{m}^{3}\,\mathrm{s}^{-1}\)</span></p>
 <div class="pst-scrollable-table-container"><table class="table">
 <tbody>
@@ -1020,7 +1024,7 @@ Solid phase and cross-phase reactions are placed in the group of the respective 
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-cstr">Group /input/model/unit_XXX - UNIT_TYPE = CSTR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-unit-type-stirred-tank">Group /input/model/unit_XXX - UNIT_TYPE = STIRRED_TANK</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-particle-type-xxx">Group /input/model/unit_XXX/particle_type_XXX</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-particle-type-xxx-adsorption">Group /input/model/unit_XXX/particle_type_XXX/adsorption</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-input-model-unit-xxx-discretization">Group /input/model/unit_XXX/discretization</a></li>

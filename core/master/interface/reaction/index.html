@@ -729,10 +729,8 @@ Optional, defaults to kinetic for all reactions.</p>
 </div>
 </dd>
 </dl>
-<p>Rapid equilibrium is only available in the liquid phase, and only for unit operations that implement the reformulation.
-It is not planned for the specialized FV unit operations (<code class="docutils literal notranslate"><span class="pre">FV_ARROW_HEAD_OPTIMIZATION</span></code> = <code class="docutils literal notranslate"><span class="pre">1</span></code>).
-Any other combination is rejected with an error.
-Note that rapid-equilibrium reactions change the initial state: consistent initialization projects the configured initial values onto the equilibrium manifold.</p>
+<p>Rapid equilibrium is only available in the liquid phase, and only for unit operations and reaction models that implement the formulation.
+It is not planned for the specialized FV unit operations (<code class="docutils literal notranslate"><span class="pre">FV_ARROW_HEAD_OPTIMIZATION</span></code> = <code class="docutils literal notranslate"><span class="pre">1</span></code>) also</p>
 <p><strong>Single-Phase Reaction Models</strong>:</p>
 <div class="toctree-wrapper compound">
 <ul>

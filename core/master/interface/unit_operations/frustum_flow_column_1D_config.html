@@ -849,7 +849,7 @@ For each cell, the volume fractions have to sum to <span class="math notranslate
 </div>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">COL_DISPERSION_MULTIPLEX</span></code></dt><dd><p>Multiplexing mode of <span class="math notranslate nohighlight">\(\texttt{COL_DISPERSION}\)</span>.
-Determines whether <span class="math notranslate nohighlight">\(\texttt{COL_DISPERSION}\)</span> is treated as component- and/or section-independent. This field is optional. When left out, multiplexing behavior is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{COL_DISPERSION}\)</span>. Valid modes are:</p>
+Determines whether <span class="math notranslate nohighlight">\(\texttt{COL_DISPERSION}\)</span> is treated as component- and/or section-independent. This field is optional. When left out, multiplexing behavior is inferred from the length of <span class="math notranslate nohighlight">\(\texttt{COL_DISPERSION}\)</span>, except when <span class="math notranslate nohighlight">\(\texttt{NSEC} = \texttt{NCOMP} &gt; 1\)</span>, where the length cannot tell mode 1 from mode 2 and this field is required. Valid modes are:</p>
 <ol class="arabic simple" start="0">
 <li><p>Component-independent, section-independent; length of <span class="math notranslate nohighlight">\(\texttt{COL_DISPERSION}\)</span> is <span class="math notranslate nohighlight">\(1\)</span></p></li>
 <li><p>Component-dependent, section-independent; length of <span class="math notranslate nohighlight">\(\texttt{COL_DISPERSION}\)</span> is <span class="math notranslate nohighlight">\(\texttt{NCOMP}\)</span></p></li>
